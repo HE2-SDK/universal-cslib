@@ -405,10 +405,7 @@ namespace ucsl::rfl {
 			};
 
 			static constexpr bool supports_old_array = true;
-			template<typename T> static constexpr bool supports_primitive = true;
-			template<> constexpr bool supports_primitive<objectids::ObjectIdV2> = false;
-			template<> constexpr bool supports_primitive<colors::Color8ABGR> = false;
-			template<> constexpr bool supports_primitive<colors::ColorfABGR> = false;
+			template<typename T> static constexpr bool supports_primitive = !std::is_same_v<T, objectids::ObjectIdV2> && !std::is_same_v<T, colors::Color8ABGR> && !std::is_same_v<T, colors::ColorfABGR>;
 		};
 
 		struct rangers {
@@ -477,10 +474,7 @@ namespace ucsl::rfl {
 			};
 
 			static constexpr bool supports_old_array = false;
-			template<typename T> static constexpr bool supports_primitive = true;
-			template<> constexpr bool supports_primitive<objectids::ObjectIdV1> = false;
-			template<> constexpr bool supports_primitive<colors::Color8RGBA> = false;
-			template<> constexpr bool supports_primitive<colors::ColorfRGBA> = false;
+			template<typename T> static constexpr bool supports_primitive = !std::is_same_v<T, objectids::ObjectIdV1> && !std::is_same_v<T, colors::Color8RGBA> && !std::is_same_v<T, colors::ColorfRGBA>;
 		};
 	}
 

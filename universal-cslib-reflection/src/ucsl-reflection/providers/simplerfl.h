@@ -370,11 +370,11 @@ namespace ucsl::reflection::providers {
 			constexpr void visit_current_field(F f) const { _visit_current_field(f, typename T::fields{}, std::make_index_sequence<std::tuple_size_v<typename T::fields>>{}); }
 
 		private:
-			template<template<typename, typename, typename, auto...> typename ReflT, typename T, auto... Rest> constexpr auto create_field_refl(const auto& ...args) const {
-				if constexpr (!requires_accessors_v<typename T::type>)
-					return ReflT<T, NullStructureAccessor, NullStructureAccessor, Rest...>{ {}, {}, args... };
+			template<template<typename, typename, typename, auto...> typename ReflT, typename FT, auto... Rest> constexpr auto create_field_refl(const auto& ...args) const {
+				if constexpr (!requires_accessors_v<typename FT::type>)
+					return ReflT<FT, NullStructureAccessor, NullStructureAccessor, Rest...>{ {}, {}, args... };
 				else
-					return ReflT<T, Parent, Root, Rest...>{ this->parent, this->root, args... };
+					return ReflT<FT, Parent, Root, Rest...>{ this->parent, this->root, args... };
 			}
 			template<typename AddrType, typename... Fields> constexpr size_t _get_size(const accessors::UnionAccessor auto& obj, std::tuple<Fields...>) const {
 				size_t maxSize{};
@@ -460,11 +460,11 @@ namespace ucsl::reflection::providers {
 			constexpr void visit_fields(const accessors::StructureAccessor auto& obj, F f) const { _visit_fields<AddrType>(obj, f, Fields{}); }
 
 		private:
-			template<template<typename, typename, typename, auto...> typename ReflT, typename T, auto... Rest> constexpr auto create_field_refl(const auto& ...args) const {
-				if constexpr (!requires_accessors_v<typename T::type>)
-					return ReflT<T, NullStructureAccessor, NullStructureAccessor, Rest...>{ {}, {}, args... };
+			template<template<typename, typename, typename, auto...> typename ReflT, typename FT, auto... Rest> constexpr auto create_field_refl(const auto& ...args) const {
+				if constexpr (!requires_accessors_v<typename FT::type>)
+					return ReflT<FT, NullStructureAccessor, NullStructureAccessor, Rest...>{ {}, {}, args... };
 				else
-					return ReflT<T, Parent, Root, Rest...>{ this->parent, this->root, args... };
+					return ReflT<FT, Parent, Root, Rest...>{ this->parent, this->root, args... };
 			}
 			template<typename AddrType, typename... Fields> constexpr size_t _get_size(const accessors::StructureAccessor auto& obj, std::tuple<Fields...>) const {
 				size_t offset{};

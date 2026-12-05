@@ -87,7 +87,7 @@ namespace ucsl::reflection {
 }
 
 namespace simplerfl {
-    template<typename Repr, Repr value> struct is_realigned<ucsl::reflection::constant<Repr, value>> { static constexpr bool value = false; };
+    template<typename Repr, Repr v_> struct is_realigned<ucsl::reflection::constant<Repr, v_>> { static constexpr bool value = false; };
     template<typename Resolver> struct is_realigned<ucsl::reflection::rflclass<Resolver>> { static constexpr bool value = false; };
     template<typename Resolver> struct is_realigned<ucsl::reflection::spawner_data_rflclass<Resolver>> { static constexpr bool value = false; };
     template<typename Resolver> struct is_realigned<ucsl::reflection::component_data_rflclass<Resolver>> { static constexpr bool value = false; };
