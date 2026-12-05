@@ -10,7 +10,7 @@ namespace ucsl::resources::animation_state_machine::v103_rangers::reflections {
 
 	namespace impl = ::ucsl::resources::animation_state_machine::v103_rangers;
 
-	using ClipDataAnimationSettings = structure<impl::ClipData::AnimationSettings, "ClipDataAnimationSettings", void,
+	struct ClipDataAnimationSettings : simplerfl::nominal<structure<impl::ClipData::AnimationSettings, "ClipDataAnimationSettings", void,
 		field<const char*, "resourceName">,
 		field<float, "start">,
 		field<float, "end">,
@@ -21,9 +21,9 @@ namespace ucsl::resources::animation_state_machine::v103_rangers::reflections {
 			component<bool, "noAnimationResolution", 2, 1>
 		>, "flags">,
 		field<bool, "loops">
-	>;
+	>> {};
 
-	using ClipData = structure<impl::ClipData, "ClipData", void,
+	struct ClipData : simplerfl::nominal<structure<impl::ClipData, "ClipData", void,
 		field<const char*, "name">,
 		field<ClipDataAnimationSettings, "animationSettings">,
 		field<unsigned short, "triggerCount">,
@@ -31,9 +31,9 @@ namespace ucsl::resources::animation_state_machine::v103_rangers::reflections {
 		field<short, "blendMaskIndex">,
 		field<unsigned short, "childClipIndexCount">,
 		field<short, "childClipIndexOffset">
-	>;
+	>> {};
 
-	using TransitionType = enumeration<impl::TransitionType, "TransitionType", unsigned char,
+	struct TransitionType : simplerfl::nominal<enumeration<impl::TransitionType, "TransitionType", unsigned char,
 		option<"IMMEDIATE">,
 		option<"FROZEN">,
 		option<"SMOOTH">,
@@ -45,33 +45,33 @@ namespace ucsl::resources::animation_state_machine::v103_rangers::reflections {
 		option<"USER_0">,
 		option<"USER_1">,
 		option<"USER_2">
-	>;
+	>> {};
 
-	using TransitionEasingType = enumeration<impl::TransitionEasingType, "TransitionEasingType", unsigned char,
+	struct TransitionEasingType : simplerfl::nominal<enumeration<impl::TransitionEasingType, "TransitionEasingType", unsigned char,
 		option<"LINEAR">,
 		option<"CUBIC">
-	>;
+	>> {};
 
-	using TransitionDataTransitionInfo = structure<impl::TransitionData::TransitionInfo, "TransitionDataTransitionInfo", void,
+	struct TransitionDataTransitionInfo : simplerfl::nominal<structure<impl::TransitionData::TransitionInfo, "TransitionDataTransitionInfo", void,
 		field<TransitionType, "type">,
 		field<TransitionEasingType, "easingType">,
 		field<short, "targetStateIndex">,
 		field<float, "transitionTime">
-	>;
+	>> {};
 
-	using TransitionData = structure<impl::TransitionData, "TransitionData", void,
+	struct TransitionData : simplerfl::nominal<structure<impl::TransitionData, "TransitionData", void,
 		field<TransitionDataTransitionInfo, "transitionInfo">,
 		field<short, "transitionTimeVariableIndex">
-	>;
+	>> {};
 
-	using StateType = enumeration<impl::StateType, "StateType", char,
+	struct StateType : simplerfl::nominal<enumeration<impl::StateType, "StateType", char,
 		fixed_option<"NULL_STATE", -1>,
 		option<"CLIP">,
 		option<"BLEND_TREE">,
 		option<"NONE">
-	>;
+	>> {};
 
-	using StateData = structure<impl::StateData, "StateData", void,
+	struct StateData : simplerfl::nominal<structure<impl::StateData, "StateData", void,
 		field<const char*, "name">,
 		field<StateType, "type">,
 		field<bool, "transitImmediately">,
@@ -91,9 +91,9 @@ namespace ucsl::resources::animation_state_machine::v103_rangers::reflections {
 		field<TransitionData, "stateEndTransition">,
 		field<unsigned short, "flagIndexCount">,
 		field<short, "flagIndexOffset">
-	>;
+	>> {};
 
-	using BlendNodeType = enumeration< impl::BlendNodeType, "BlendNodeType", unsigned char,
+	struct BlendNodeType : simplerfl::nominal<enumeration< impl::BlendNodeType, "BlendNodeType", unsigned char,
 		option<"LERP">,
 		option<"ADDITIVE">,
 		option<"CLIP">,
@@ -102,59 +102,59 @@ namespace ucsl::resources::animation_state_machine::v103_rangers::reflections {
 		option<"MULTIPLY">,
 		option<"BLEND_SPACE">,
 		option<"TWO_POINT_LERP">
-	>;
+	>> {};
 
-	using BlendNodeData = structure<impl::BlendNodeData, "BlendNodeData", void,
+	struct BlendNodeData : simplerfl::nominal<structure<impl::BlendNodeData, "BlendNodeData", void,
 		field<BlendNodeType, "type">,
 		field<short, "blendSpaceIndex">,
 		field<short, "blendFactorVariableIndex">,
 		field<float, "blendFactorTarget">,
 		field<unsigned short, "childNodeArraySize">,
 		field<short, "childNodeArrayOffset">
-	>;
+	>> {};
 
-	using TransitionArrayData = structure<impl::TransitionArrayData, "TransitionArrayData", void,
+	struct TransitionArrayData : simplerfl::nominal<structure<impl::TransitionArrayData, "TransitionArrayData", void,
 		field<int, "size">,
 		field<int, "offset">
-	>;
+	>> {};
 
-	using EventData = structure<impl::EventData, "EventData", void,
+	struct EventData : simplerfl::nominal<structure<impl::EventData, "EventData", void,
 		field<const char*, "name">,
 		field<TransitionData, "transition">
-	>;
+	>> {};
 
-	using LayerData = structure<impl::LayerData, "LayerData", void,
+	struct LayerData : simplerfl::nominal<structure<impl::LayerData, "LayerData", void,
 		field<const char*, "name">,
 		field<unsigned short, "layerId">,
 		field<short, "blendMaskIndex">
-	>;
+	>> {};
 
-	using BlendMaskData = structure<impl::BlendMaskData, "BlendMaskData", void,
+	struct BlendMaskData : simplerfl::nominal<structure<impl::BlendMaskData, "BlendMaskData", void,
 		field<const char*, "name">,
 		field<unsigned short, "maskBoneCount">,
 		field<short, "maskBoneOffset">
-	>;
+	>> {};
 
-	using TriggerType = enumeration<impl::TriggerType, "TriggerType", unsigned char,
+	struct TriggerType : simplerfl::nominal<enumeration<impl::TriggerType, "TriggerType", unsigned char,
 		option<"HIT">,
 		option<"ENTER_LEAVE">
-	>;
+	>> {};
 
-	using TriggerData = structure<impl::TriggerData, "TriggerData", void,
+	struct TriggerData : simplerfl::nominal<structure<impl::TriggerData, "TriggerData", void,
 		field<TriggerType, "type">,
 		field<float, "unknown2">,
 		field<float, "unknown3">,
 		field<unsigned short, "triggerTypeIndex">,
 		field<short, "colliderIndex">,
 		field<const char*, "name">
-	>;
+	>> {};
 
-	using BlendSpaceDataTriangle = structure<impl::BlendSpaceData::Triangle, "BlendSpaceDataTriangle", void,
+	struct BlendSpaceDataTriangle : simplerfl::nominal<structure<impl::BlendSpaceData::Triangle, "BlendSpaceDataTriangle", void,
 		field<short[3], "nodeIndices">,
 		field<short, "unused">
-	>;
+	>> {};
 
-	using BlendSpaceData = structure<impl::BlendSpaceData, "BlendSpaceData", void,
+	struct BlendSpaceData : simplerfl::nominal<structure<impl::BlendSpaceData, "BlendSpaceData", void,
 		field<short, "xVariableIndex">,
 		field<short, "yVariableIndex">,
 		field<float, "xMin">,
@@ -166,9 +166,9 @@ namespace ucsl::resources::animation_state_machine::v103_rangers::reflections {
 		field<dynamic_carray<ucsl::math::Vector2, field_resolver<unsigned short, "nodeCount">>*, "nodes">,
 		field<dynamic_carray<short, field_resolver<unsigned short, "nodeCount">>*, "clipIndices">,
 		field<dynamic_carray<BlendSpaceDataTriangle, field_resolver<unsigned short, "triangleCount">>*, "triangles">
-	>;
+	>> {};
 
-	using AsmData = structure<impl::AsmData, "AsmData", void,
+	struct AsmData : simplerfl::nominal<structure<impl::AsmData, "AsmData", void,
 		field<constant<unsigned int, 0x41534D46>, "magic">,
 		field<constant<int, 0x103>, "version">,
 		field<int, "clipCount">,
@@ -207,7 +207,7 @@ namespace ucsl::resources::animation_state_machine::v103_rangers::reflections {
 		field<dynamic_carray<BlendSpaceData, field_resolver<int, "blendSpaceCount">>*, "blendSpaces">,
 		field<int, "childClipIndexCount">,
 		field<dynamic_carray<short, field_resolver<int, "childClipIndexCount">>*, "childClipIndices">
-	>;
+	>> {};
 }
 
 namespace simplerfl {

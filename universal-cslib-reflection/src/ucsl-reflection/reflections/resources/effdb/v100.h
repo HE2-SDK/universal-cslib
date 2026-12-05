@@ -12,13 +12,13 @@ namespace ucsl::resources::effdb::v100::reflections {
 
     namespace impl = ::ucsl::resources::effdb::v100;
 
-    using EmitterTransType = enumeration<impl::Emitter::TransType, "Emitter::TransType", unsigned int,
+    struct EmitterTransType : simplerfl::nominal<enumeration<impl::Emitter::TransType, "Emitter::TransType", unsigned int,
         option<"NODE">,
         option<"NODE_AND_FRAME">,
         option<"NODE_POSITION">
-    >;
+    >> {};
 
-    using Emitter = structure<impl::Emitter, "Emitter", void,
+    struct Emitter : simplerfl::nominal<structure<impl::Emitter, "Emitter", void,
         field<bitfield<unsigned int,
             component<bool, "isAttached", 0, 1>,
             component<bool, "disableBoneScale", 1, 1>,
@@ -33,22 +33,22 @@ namespace ucsl::resources::effdb::v100::reflections {
         field<math::Vector3, "position">,
         field<math::Quaternion, "rotation">,
         field<math::Vector3, "scale">
-    >;
+    >> {};
 
-    using EmitterSet = structure<impl::EmitterSet, "EmitterSet", void,
+    struct EmitterSet : simplerfl::nominal<structure<impl::EmitterSet, "EmitterSet", void,
         field<const char*, "clipName">,
         field<unsigned int, "emitterCount">,
         field<dynamic_carray<Emitter, field_resolver<unsigned int, "emitterCount">>*, "emitters">,
         field<unsigned int, "soundNameCount">,
         field<dynamic_carray<const char*, field_resolver<unsigned int, "soundNameCount">>*, "soundNames">
-    >;
+    >> {};
 
-    using EffdbData = structure<impl::EffdbData, "EffdbData", void,
+    struct EffdbData : simplerfl::nominal<structure<impl::EffdbData, "EffdbData", void,
         field<unsigned int, "magic">,
         field<unsigned int, "version">,
         field<unsigned int, "emitterSetCount">,
         field<dynamic_carray<EmitterSet, field_resolver<unsigned int, "emitterSetCount">>*, "emitterSets">
-    >;
+    >> {};
 }
 
 namespace simplerfl {

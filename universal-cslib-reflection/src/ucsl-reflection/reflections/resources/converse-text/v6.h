@@ -12,18 +12,18 @@ namespace ucsl::resources::converse_text::v6::reflections {
 
     namespace impl = ::ucsl::resources::converse_text::v6;
 
-    using AttributeEntry = structure<impl::AttributeEntry, "AttributeEntry", void,
+    struct AttributeEntry : simplerfl::nominal<structure<impl::AttributeEntry, "AttributeEntry", void,
         field<const char*, "type">,
         field<int, "unk0">,
         field<const char*, "value">
-    >;
+    >> {};
 
-    using Attributes = structure<impl::Attributes, "Attributes", void,
+    struct Attributes : simplerfl::nominal<structure<impl::Attributes, "Attributes", void,
         field<unsigned int, "attributeAmount">,
         field<dynamic_carray<AttributeEntry, field_resolver<unsigned int, "attributeAmount">>*, "attributes">
-    >;
+    >> {};
 
-    using Layout = structure<impl::Layout, "Layout", void,
+    struct Layout : simplerfl::nominal<structure<impl::Layout, "Layout", void,
         field<const char*, "idName">,
         field<int*, "unk0">,
         field<float*, "unk1">,
@@ -35,9 +35,9 @@ namespace ucsl::resources::converse_text::v6::reflections {
         field<int*, "unk7">,
         field<int*, "unk8">,
         field<int*, "unk9">
-    >;
+    >> {};
 
-    using Font = structure<impl::Font, "Font", void,
+    struct Font : simplerfl::nominal<structure<impl::Font, "Font", void,
         field<const char*, "idName">,
         field<const char*, "fontName">,
         field<float*, "defaultSize">,
@@ -52,30 +52,30 @@ namespace ucsl::resources::converse_text::v6::reflections {
         field<int*, "unk9">,
         field<int*, "unk10">,
         field<int*, "unk11">
-    >;
+    >> {};
 
-    using FontLayout = structure<impl::FontLayout, "FontLayout", void,
+    struct FontLayout : simplerfl::nominal<structure<impl::FontLayout, "FontLayout", void,
         field<const char*, "entryKey">,
         field<Font*, "font">,
         field<Layout*, "layout">
-    >;
+    >> {};
 
-    using Entry = structure<impl::Entry, "Entry", void,
+    struct Entry : simplerfl::nominal<structure<impl::Entry, "Entry", void,
         field<int, "hash">,
         field<const char*, "key">,
         field<FontLayout*, "fontLayout">,
         field<dynamic_carray<wchar_t, field_resolver<unsigned int, "textLength">>*, "text">,
         field<unsigned int, "textLength">,
         field<Attributes*, "attributes">
-    >;
+    >> {};
 
-    using CnvrsTextData = structure<impl::CnvrsTextData, "CnvrsTextData", void,
+    struct CnvrsTextData : simplerfl::nominal<structure<impl::CnvrsTextData, "CnvrsTextData", void,
         field<unsigned char, "version">,
         field<unsigned char, "sheetAmount">, //unused
         field<unsigned short, "entryAmount">,
         field<dynamic_carray<Entry, field_resolver<unsigned short, "entryAmount">>*, "entries">,
         field<const char*, "sheetName">
-    >;
+    >> {};
 }
 
 namespace simplerfl {

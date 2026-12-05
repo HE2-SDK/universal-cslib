@@ -12,14 +12,14 @@ namespace ucsl::resources::converse_meta::v2::reflections {
 
     namespace impl = ::ucsl::resources::converse_meta::v2;
 
-    using Crop = structure<impl::Crop, "Crop", void,
+    struct Crop : simplerfl::nominal<structure<impl::Crop, "Crop", void,
         field<float, "left">,
         field<float, "top">,
         field<float, "right">,
         field<float, "bottom">
-    >;
+    >> {};
 
-    using Icon = structure<impl::Icon, "Icon", void,
+    struct Icon : simplerfl::nominal<structure<impl::Icon, "Icon", void,
         field<const char*, "iconName">,
         field<const char*, "imageName">,
         field<float, "unk0">,
@@ -29,16 +29,16 @@ namespace ucsl::resources::converse_meta::v2::reflections {
         field<Crop, "crop">,
         field<long long, "unk4">,
         field<long long, "unk5">
-    >;
+    >> {};
 
-    using IconInfo = structure<impl::IconInfo, "IconInfo", void,
+    struct IconInfo : simplerfl::nominal<structure<impl::IconInfo, "IconInfo", void,
         field<unsigned int, "iconCount">,
         field<dynamic_carray<Icon*, field_resolver<unsigned int, "iconCount">>*, "icons">,
         field<unsigned int, "resourceCount">,
         field<dynamic_carray<const char*, field_resolver<unsigned int, "resourceCount">>*, "resourceNames">
-    >;
+    >> {};
 
-    using TypeFace = structure<impl::TypeFace, "TypeFace", void,
+    struct TypeFace : simplerfl::nominal<structure<impl::TypeFace, "TypeFace", void,
         field<unsigned int, "parentCount">,
         field<dynamic_carray<const char*, field_resolver<unsigned int, "parentCount">>*, "parents">,
         field<const char*, "name0">,
@@ -47,18 +47,18 @@ namespace ucsl::resources::converse_meta::v2::reflections {
         field<float, "unk1">,
         field<float, "unk2">,
         field<float, "unk3">
-    >;
+    >> {};
 
-    using TypeFaceInfo = structure<impl::TypeFaceInfo, "TypeFaceInfo", void,
+    struct TypeFaceInfo : simplerfl::nominal<structure<impl::TypeFaceInfo, "TypeFaceInfo", void,
         field<unsigned int, "typeFaceCount">,
         field<dynamic_carray<TypeFace*, field_resolver<unsigned int, "typeFaceCount">>*, "typeFaces">
-    >;
+    >> {};
 
-    using CnvrsMetaData = structure<impl::CnvrsMetaData, "CnvrsMetaData", void,
+    struct CnvrsMetaData : simplerfl::nominal<structure<impl::CnvrsMetaData, "CnvrsMetaData", void,
         field<unsigned int, "version">,
         field<TypeFaceInfo*, "typeFaceInfo">,
         field<IconInfo*, "iconInfo">
-    >;
+    >> {};
 }
 
 namespace simplerfl {

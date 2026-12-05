@@ -12,17 +12,17 @@ namespace ucsl::resources::pba::v1::reflections {
 
 	namespace impl = ucsl::resources::pba::v1;
 
-    using RigidBodyType = enumeration<impl::RigidBody::Type, "Type", unsigned char,
+    struct RigidBodyType : simplerfl::nominal<enumeration<impl::RigidBody::Type, "Type", unsigned char,
         option<"DYNAMIC">,
         option<"STATIC">
-    >;
+    >> {};
 
-    using RigidBodyShape = enumeration<impl::RigidBody::Shape, "Shape", unsigned char,
+    struct RigidBodyShape : simplerfl::nominal<enumeration<impl::RigidBody::Shape, "Shape", unsigned char,
         option<"SPHERE">,
         option<"BOX">
-    >;
+    >> {};
 
-    using RigidBody = structure<impl::RigidBody, "RigidBody", void,
+    struct RigidBody : simplerfl::nominal<structure<impl::RigidBody, "RigidBody", void,
         field<const char*, "boneName">,
         field<RigidBodyType, "type">,
         field<RigidBodyShape, "shape">,
@@ -38,24 +38,24 @@ namespace ucsl::resources::pba::v1::reflections {
         field<float, "angularDamping">,
         field<ucsl::math::Vector3, "offsetPosition">,
         field<ucsl::math::Quaternion, "offsetRotation">
-    >;
+    >> {};
 
-    using LimitMode = enumeration<impl::LimitMode, "LimitMode", unsigned char,
+    struct LimitMode : simplerfl::nominal<enumeration<impl::LimitMode, "LimitMode", unsigned char,
         option<"NONE">,
         option<"ENABLED">,
         option<"DISABLED">
-    >;
+    >> {};
 
-    using Limit = structure<impl::Limit, "Limit", void,
+    struct Limit : simplerfl::nominal<structure<impl::Limit, "Limit", void,
         field<LimitMode, "mode">,
         field<bool, "springEnabled">,
         field<float, "lowLimit">,
         field<float, "highLimit">,
         field<float, "springStiffness">,
         field<float, "springDamping">
-    >;
+    >> {};
 
-    using Constraint = structure<impl::Constraint, "Constraint", void,
+    struct Constraint : simplerfl::nominal<structure<impl::Constraint, "Constraint", void,
         field<const char*, "boneName">,
         field<bool, "disableCollisionsBetweenLinkedBodies">,
         field<char, "unk1">,
@@ -69,9 +69,9 @@ namespace ucsl::resources::pba::v1::reflections {
         field<ucsl::math::Quaternion, "offsetRotationA">,
         field<ucsl::math::Vector3, "offsetPositionB">,
         field<ucsl::math::Quaternion, "offsetRotationB">
-    >;
+    >> {};
 
-    using Node = structure<impl::Node, "Node", void,
+    struct Node : simplerfl::nominal<structure<impl::Node, "Node", void,
         field<const char*, "boneName">,
         field<float, "mass">,
         field<short, "rigidBodyIndex">,
@@ -82,15 +82,15 @@ namespace ucsl::resources::pba::v1::reflections {
         field<short, "negativeYSiblingIndex">,
         field<short, "positiveZSiblingIndex">,
         field<short, "negativeZSiblingIndex">
-    >;
+    >> {};
 
-    using Link = structure<impl::Link, "Link", void,
+    struct Link : simplerfl::nominal<structure<impl::Link, "Link", void,
         field<short[2], "verts">,
         field<float, "restLength">,
         field<float, "stiffness">
-    >;
+    >> {};
 
-    using SoftBody = structure<impl::SoftBody, "SoftBody", void,
+    struct SoftBody : simplerfl::nominal<structure<impl::SoftBody, "SoftBody", void,
         field<const char*, "name">,
         field<float, "margin">,
         field<float, "dampingCoeff">,
@@ -109,9 +109,9 @@ namespace ucsl::resources::pba::v1::reflections {
         field<unsigned int, "linkCount">,
         field<dynamic_carray<Node, field_resolver<unsigned int, "nodeCount">>*, "nodes">,
         field<dynamic_carray<Link, field_resolver<unsigned int, "linkCount">>*, "links">
-    >;
+    >> {};
 
-    using PbaData = structure<impl::PbaData, "PbaData", void,
+    struct PbaData : simplerfl::nominal<structure<impl::PbaData, "PbaData", void,
         field<unsigned int, "magic">,
         field<unsigned int, "version">,
         field<const char*, "skeletonName">,
@@ -121,7 +121,7 @@ namespace ucsl::resources::pba::v1::reflections {
         field<dynamic_carray<Constraint, field_resolver<unsigned int, "constraintCount">>*, "constraints">,
         field<unsigned int, "softBodyCount">,
         field<dynamic_carray<SoftBody, field_resolver<unsigned int, "softBodyCount">>*, "softBodies">
-    >;
+    >> {};
 }
 
 namespace simplerfl {

@@ -10,21 +10,21 @@ namespace ucsl::resources::path::v1::reflections {
 
 	namespace impl = ucsl::resources::path::v1;
 
-	using PathIdData = structure<impl::PathIdData, "PathIdData", void,
+	struct PathIdData : simplerfl::nominal<structure<impl::PathIdData, "PathIdData", void,
 		field<const char*, "name">,
 		field<unsigned int, "id">
-	>;
+	>> {};
 
-	using NodeData = structure<impl::NodeData, "NodeData", void,
+	struct NodeData : simplerfl::nominal<structure<impl::NodeData, "NodeData", void,
 		field<float, "distance">,
 		field<unsigned int, "unk2">,
 		field<ucsl::math::Position, "position">,
 		field<ucsl::math::Position, "normal">,
 		field<ucsl::math::Position, "tangent">,
 		field<float, "unk3">
-	>;
+	>> {};
 
-	using PathData = structure<impl::PathData, "PathData", void,
+	struct PathData : simplerfl::nominal<structure<impl::PathData, "PathData", void,
 		field<const char*, "name">,
 		field<unsigned int, "id">,
 		field<unsigned int, "unk2">,
@@ -33,9 +33,9 @@ namespace ucsl::resources::path::v1::reflections {
 		field<dynamic_carray<NodeData, field_resolver<unsigned int, "nodeCount">>*, "nodes">,
 		field<unsigned int, "extraVertexCount">,
 		field<dynamic_carray<ucsl::math::Position, field_resolver<unsigned int, "extraVertexCount">>*, "extraVertices">
-	>;
+	>> {};
 
-	using PathsData = structure<impl::PathsData, "PathsData", void,
+	struct PathsData : simplerfl::nominal<structure<impl::PathsData, "PathsData", void,
 		field<unsigned int, "magic">,
 		field<unsigned int, "version">,
 		field<unsigned int, "pathIdCount">,
@@ -53,7 +53,7 @@ namespace ucsl::resources::path::v1::reflections {
 		field<dynamic_carray<weak<PathData*>, field_resolver<unsigned int, "grPathSize">>*, "grPaths">,
 		field<unsigned int, "unkPathSize">,
 		field<dynamic_carray<weak<PathData*>, field_resolver<unsigned int, "unkPathSize">>*, "unkPaths">
-	>;
+	>> {};
 }
 
 namespace simplerfl {

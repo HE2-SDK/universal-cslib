@@ -13,10 +13,10 @@ namespace ucsl::reflections {
 	using namespace simplerfl;
 	using namespace ucsl::reflection;
 
-	using Vector2 = structure<math::Vector2, "Vector2", void,
+	struct Vector2 : simplerfl::nominal<structure<math::Vector2, "Vector2", void,
 		field<float, "x">,
 		field<float, "y">
-	>;
+	>> {};
 
 	using Vector3 = aligned<16, structure<math::Vector3, "Vector3", void,
 		field<float, "x">,
@@ -52,18 +52,18 @@ namespace ucsl::reflections {
 		field<Vector4, "w">
 	>>;
 
-	using Position = structure<math::Position, "Position", void,
+	struct Position : simplerfl::nominal<structure<math::Position, "Position", void,
 		field<float, "x">,
 		field<float, "y">,
 		field<float, "z">
-	>;
+	>> {};
 
-	using Rotation = structure<math::Rotation, "Rotation", void,
+	struct Rotation : simplerfl::nominal<structure<math::Rotation, "Rotation", void,
 		field<float, "x">,
 		field<float, "y">,
 		field<float, "z">,
 		field<float, "w">
-	>;
+	>> {};
 
 	//template<typename T, typename AllocatorSystem> size_t get_array_size(const containers::arrays::Array<T, AllocatorSystem>& arr) { return arr.size(); }
 	//template<typename T, typename AllocatorSystem>
@@ -82,19 +82,19 @@ namespace ucsl::reflections {
 	//	field<size_t, "capacity">
 	//>;
 
-	using VariableString = structure<strings::VariableString, "VariableString", void,
+	struct VariableString : simplerfl::nominal<structure<strings::VariableString, "VariableString", void,
 		field<const char*, "buffer">,
 		field<erased<memory::IAllocator*>, "allocator">
-	>;
+	>> {};
 
-	using ObjectIdV1 = structure<objectids::ObjectIdV1, "ObjectId", void,
+	struct ObjectIdV1 : simplerfl::nominal<structure<objectids::ObjectIdV1, "ObjectId", void,
 		field<unsigned int, "id">
-	>;
+	>> {};
 
-	using ObjectIdV2 = structure<objectids::ObjectIdV2, "ObjectId", void,
+	struct ObjectIdV2 : simplerfl::nominal<structure<objectids::ObjectIdV2, "ObjectId", void,
 		field<unsigned long long, "groupId">,
 		field<unsigned long long, "objectId">
-	>;
+	>> {};
 }
 
 namespace simplerfl {

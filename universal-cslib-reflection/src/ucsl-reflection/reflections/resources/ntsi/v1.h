@@ -10,19 +10,19 @@ namespace ucsl::resources::ntsi::v1::reflections {
 
 	namespace impl = ucsl::resources::ntsi::v1;
 
-    using Texture = structure<impl::Texture, "Texture", void,
+    struct Texture : simplerfl::nominal<structure<impl::Texture, "Texture", void,
         field<unsigned int, "nameHash">,
         field<unsigned int, "mipmapOffset">,
         field<unsigned int, "mipmapCount">,
         field<unsigned short, "width">,
         field<unsigned short, "height">,
         field<const char*, "name">
-    >;
+    >> {};
 
-    using Mipmap = structure<impl::Mipmap, "Mipmap", void,
+    struct Mipmap : simplerfl::nominal<structure<impl::Mipmap, "Mipmap", void,
         field<dynamic_carray<uint8_t, field_resolver<size_t, "size">>*, "data">,
         field<size_t, "size">
-    >;
+    >> {};
 
     using NeedleTextureStreamingPackage = structure < impl::NeedleTextureStreamingPackage, "NeedleTextureStreamingPackage", void,
         field<unsigned int, "magic">,

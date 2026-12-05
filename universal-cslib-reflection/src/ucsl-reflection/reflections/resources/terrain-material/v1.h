@@ -12,7 +12,7 @@ namespace ucsl::resources::terrain_model::v1::reflections {
 
     namespace impl = ::ucsl::resources::terrain_model::v1::reflections;
 
-    using Material = structure<impl::Material, "Material", void,
+    struct Material : simplerfl::nominal<structure<impl::Material, "Material", void,
         field<const char*, "materialType">,
         field<int, "id">,
         field<int, "unk0">,
@@ -23,14 +23,14 @@ namespace ucsl::resources::terrain_model::v1::reflections {
         field<const char*, "abdTextureName">,
         field<const char*, "nrmTextureName">,
         field<const char*, "prmTextureName">
-    >;
+    >> {};
 
-    using TerrainMaterialData = structure<impl::TerrainMaterialData, "TerrainMaterialData", void,
+    struct TerrainMaterialData : simplerfl::nominal<structure<impl::TerrainMaterialData, "TerrainMaterialData", void,
         field<unsigned int, "magic">,
         field<unsigned int, "version">,
         field<dynamic_carray<Material, field_resolver<int, "materialCount">>*, "materials">
         field<int, "materialCount">
-    >;
+    >> {};
 }
 
 namespace simplerfl {

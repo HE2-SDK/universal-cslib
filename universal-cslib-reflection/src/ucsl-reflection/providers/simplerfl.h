@@ -31,6 +31,7 @@ namespace ucsl::reflection::providers {
 	template<typename Resolver> struct requires_accessors_desugared<ucsl::reflection::component_data_rflclass<Resolver>> { static constexpr bool value = true; };
 	template<typename Type, typename AllocatorSystem> struct requires_accessors_desugared<ucsl::reflection::array<Type, AllocatorSystem>> { static constexpr bool value = requires_accessors<typename ucsl::reflection::array<Type, AllocatorSystem>::type>::value; };
 	template<typename Type, typename AllocatorSystem> struct requires_accessors_desugared<ucsl::reflection::tarray<Type, AllocatorSystem>> { static constexpr bool value = requires_accessors<typename ucsl::reflection::tarray<Type, AllocatorSystem>::type>::value; };
+	template<typename T> requires is_nominal_v<T> struct requires_accessors_desugared<T> : requires_accessors_desugared<typename T::nominal_base> {};
 	template<typename T> static constexpr bool requires_accessors_desugared_v = requires_accessors_desugared<T>::value;
 
 	template<typename T> struct requires_accessors { static constexpr bool value = requires_accessors_desugared_v<desugar_t<T>>; };

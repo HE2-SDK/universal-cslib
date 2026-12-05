@@ -9,18 +9,18 @@ namespace ucsl::resources::svcol::v1::reflections {
 
 	namespace impl = ucsl::resources::svcol::v1;
 
-	using Shape = enumeration<impl::Shape, "Shape", unsigned char,
+	struct Shape : simplerfl::nominal<enumeration<impl::Shape, "Shape", unsigned char,
 		option<"SPHERE">,
 		option<"CYLINDER">,
 		option<"OBB">
-	>;
+	>> {};
 
-	using SectorFilterData = structure<impl::SectorFilterData, "SectorFilterData", void,
+	struct SectorFilterData : simplerfl::nominal<structure<impl::SectorFilterData, "SectorFilterData", void,
 		field<unsigned char, "sectorId">,
 		field<bool, "enabled">
-	>;
+	>> {};
 
-	using ShapeData = structure<impl::ShapeData, "ShapeData", void,
+	struct ShapeData : simplerfl::nominal<structure<impl::ShapeData, "ShapeData", void,
 		field<const char*, "name">,
 		field<unsigned char, "priority">,
 		field<Shape, "type">,
@@ -34,33 +34,33 @@ namespace ucsl::resources::svcol::v1::reflections {
 		field<unsigned char, "skySectorId">,
 		field<unsigned int, "groundSectorFilterCount">,
 		field<dynamic_carray<SectorFilterData, field_resolver<size_t, "groundSectorFilterCount">>*, "groundSectorFilters">
-	>;
+	>> {};
 
-	using KdTreeNodeType = enumeration<impl::KdTreeNodeType, "KdTreeNodeType", unsigned char,
+	struct KdTreeNodeType : simplerfl::nominal<enumeration<impl::KdTreeNodeType, "KdTreeNodeType", unsigned char,
 		option<"SPLIT_X">,
 		option<"SPLIT_Y">,
 		option<"SPLIT_Z">,
 		option<"LEAF">
-	>;
+	>> {};
 
-	using KdTreeNodeData = structure<impl::KdTreeNodeData, "KdTreeNodeData", void,
+	struct KdTreeNodeData : simplerfl::nominal<structure<impl::KdTreeNodeData, "KdTreeNodeData", void,
 		field<int, "deadZoneStartCoordOrLeafIndexAndNodeType">,
 		field<float, "deadZoneEndCoord">
-	>;
+	>> {};
 
-	using KdTreeLeafData = structure<impl::KdTreeLeafData, "KdTreeLeafData", void,
+	struct KdTreeLeafData : simplerfl::nominal<structure<impl::KdTreeLeafData, "KdTreeLeafData", void,
 		field<unsigned int, "shapeCount">,
 		field<int, "shapeOffset">,
 		field<math::Position, "aabbMin">,
 		field<math::Position, "aabbMax">
-	>;
+	>> {};
 
-	using SvColData = structure<impl::SvColData, "SvColData", void,
+	struct SvColData : simplerfl::nominal<structure<impl::SvColData, "SvColData", void,
 		field<constant<unsigned int, 0x5356434F>, "magic">,
 		field<constant<unsigned int, 1>, "version">,
 		field<unsigned int, "shapeCount">,
 		field<dynamic_carray<ShapeData, field_resolver<size_t, "shapeCount">>*, "shapes"> // maybe todo: add reflections for KDtree data
-	>;
+	>> {};
 }
 
 namespace simplerfl {
