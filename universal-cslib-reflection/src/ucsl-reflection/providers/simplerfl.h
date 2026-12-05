@@ -5,6 +5,9 @@
 #include <ucsl-reflection/opaque.h>
 #include <ucsl-reflection/util/memory.h>
 #include <vector>
+#include <memory>
+#include <cstring>
+#include <string>
 #include <algorithm>
 #include "types.h"
 #include "rflclass.h"
@@ -36,6 +39,68 @@ namespace ucsl::reflection::providers {
 
 	template<typename T> struct requires_accessors { static constexpr bool value = requires_accessors_desugared_v<desugar_t<T>>; };
 	template<typename T> static constexpr bool requires_accessors_v = requires_accessors<T>::value;
+
+	// Does this subtree contain a custom_resolver? Those navigate the parent/root accessors structurally,
+	// so their subtree keeps the fully typed parent. Every other subtree gets an ErasedScope parent.
+	// See Field::get_type(new_parent).
+	template<typename R> static constexpr bool is_custom_resolver_v = R::resolver_type == ucsl::reflection::RESOLVER_TYPE_CUSTOM;
+	template<typename T> struct uses_custom_resolver_desugared { static constexpr bool value = false; };
+	template<typename T> struct uses_custom_resolver;
+	template<typename Type> struct uses_custom_resolver_desugared<pointer<Type>> { static constexpr bool value = uses_custom_resolver<typename pointer<Type>::target>::value; };
+	template<typename Type, typename Resolver> struct uses_custom_resolver_desugared<dynamic_carray<Type, Resolver>> { static constexpr bool value = is_custom_resolver_v<Resolver> || uses_custom_resolver<Type>::value; };
+	template<typename Type, size_t size> struct uses_custom_resolver_desugared<static_carray<Type, size>> { static constexpr bool value = uses_custom_resolver<typename static_carray<Type, size>::type>::value; };
+	template<typename Repr, strlit name, typename Base, typename... Fields> struct uses_custom_resolver_desugared<structure<Repr, name, Base, Fields...>> { static constexpr bool value = (uses_custom_resolver<typename Fields::type>::value || ...); };
+	template<typename Repr, strlit name, typename Resolver, typename... Fields> struct uses_custom_resolver_desugared<unionof<Repr, name, Resolver, Fields...>> { static constexpr bool value = is_custom_resolver_v<Resolver> || (uses_custom_resolver<typename Fields::type>::value || ...); };
+	template<typename Resolver> struct uses_custom_resolver_desugared<ucsl::reflection::rflclass<Resolver>> { static constexpr bool value = is_custom_resolver_v<Resolver>; };
+	template<typename Resolver> struct uses_custom_resolver_desugared<ucsl::reflection::spawner_data_rflclass<Resolver>> { static constexpr bool value = is_custom_resolver_v<Resolver>; };
+	template<typename Resolver> struct uses_custom_resolver_desugared<ucsl::reflection::component_data_rflclass<Resolver>> { static constexpr bool value = is_custom_resolver_v<Resolver>; };
+	template<typename Type, typename AllocatorSystem> struct uses_custom_resolver_desugared<ucsl::reflection::array<Type, AllocatorSystem>> { static constexpr bool value = uses_custom_resolver<typename ucsl::reflection::array<Type, AllocatorSystem>::type>::value; };
+	template<typename Type, typename AllocatorSystem> struct uses_custom_resolver_desugared<ucsl::reflection::tarray<Type, AllocatorSystem>> { static constexpr bool value = uses_custom_resolver<typename ucsl::reflection::tarray<Type, AllocatorSystem>::type>::value; };
+	template<typename T> requires is_nominal_v<T> struct uses_custom_resolver_desugared<T> : uses_custom_resolver_desugared<typename T::nominal_base> {};
+	template<typename T> struct uses_custom_resolver { static constexpr bool value = uses_custom_resolver_desugared<desugar_t<T>>::value; };
+	// deferred<> is how schemas express recursive types; stop there so the trait terminates.
+	// Limitation: a custom_resolver reached only through a deferred<> type will not be detected.
+	template<typename T> struct uses_custom_resolver<deferred<T>> { static constexpr bool value = false; };
+	template<typename T> static constexpr bool uses_custom_resolver_v = uses_custom_resolver<T>::value;
+
+	// A resolver source value read from an erased parent scope at runtime.
+	struct ResolvedValue {
+		enum class Kind { NONE, SIGNED, UNSIGNED, FLOAT, STRING } kind{ Kind::NONE };
+		long long i{};
+		unsigned long long u{};
+		double d{};
+		std::string s{};
+
+		template<typename R> R as() const {
+			if constexpr (std::is_same_v<R, std::string>) return s;
+			else if constexpr (std::is_enum_v<R>) return static_cast<R>(kind == Kind::UNSIGNED ? static_cast<long long>(u) : i);
+			else if constexpr (std::is_arithmetic_v<R>) {
+				switch (kind) {
+				case Kind::SIGNED: return static_cast<R>(i);
+				case Kind::UNSIGNED: return static_cast<R>(u);
+				case Kind::FLOAT: return static_cast<R>(d);
+				default: return R{};
+				}
+			}
+			else static_assert(false, "unsupported resolver result type");
+		}
+	};
+
+	// Type-erased parent scope for resolvers. Without it, Type<T, Parent, Root> carries the concrete accessor
+	// type of its parent, which carries its own parent, and so on: every struct below a resolver-bearing field
+	// was instantiated once per *path* from the root, with mangled names growing with depth. With it, the
+	// concrete parent accessor is copied once and resolver source fields are looked up by name at runtime.
+	// erased_lookup<Acc> is instantiated once per parent structure accessor type.
+	struct ErasedScope {
+		std::shared_ptr<const void> holder{};
+		ResolvedValue (*lookup)(const void*, const char*) {};
+
+		ResolvedValue get(const char* name) const { return lookup ? lookup(holder.get(), name) : ResolvedValue{}; }
+
+		// Only here to satisfy the StructureAccessor concept.
+		struct NullValue { auto visit(auto f) const { return f(4); } };
+		template<typename FieldRefl> auto operator[](const FieldRefl&) const { return NullValue{}; }
+	};
 
 	//template<typename T> struct has_static_size_of_desugared;
 	//template<typename T> struct has_static_size_of;
@@ -192,6 +257,50 @@ namespace ucsl::reflection::providers {
 			return std::array{ get_enum_member<Options>::call(counter)... };
 		}
 
+		template<typename PD>
+		static ResolvedValue extract_primitive(const PD& pd) {
+			using Repr = typename std::decay_t<decltype(pd.refl)>::repr;
+			ResolvedValue out{};
+			if constexpr (std::is_same_v<Repr, bool>) { out.kind = ResolvedValue::Kind::UNSIGNED; out.u = static_cast<bool>(static_cast<Repr>(pd)); }
+			else if constexpr (std::is_integral_v<Repr> && std::is_signed_v<Repr>) { out.kind = ResolvedValue::Kind::SIGNED; out.i = static_cast<Repr>(pd); }
+			else if constexpr (std::is_integral_v<Repr>) { out.kind = ResolvedValue::Kind::UNSIGNED; out.u = static_cast<Repr>(pd); }
+			else if constexpr (std::is_floating_point_v<Repr>) { out.kind = ResolvedValue::Kind::FLOAT; out.d = static_cast<Repr>(pd); }
+			else if constexpr (std::is_same_v<Repr, const char*> || std::is_same_v<Repr, ucsl::strings::VariableString>) { out.kind = ResolvedValue::Kind::STRING; out.s = static_cast<std::string>(pd); }
+			return out;
+		}
+
+		template<typename Acc>
+		static ResolvedValue erased_lookup(const void* p, const char* name) {
+			const Acc& acc = *static_cast<const Acc*>(p);
+			ResolvedValue out{};
+			if constexpr (requires { acc.visit_fields([](const auto&, const auto&) {}); }) {
+				acc.visit_fields([&](const auto& value, const auto& field) {
+					// Only scalar fields can be resolver sources: skip everything else at compile time so we
+					// don't instantiate a visitor for every field of every parent structure.
+					using FD = desugar_t<typename std::decay_t<decltype(field)>::field_decl::type>;
+					constexpr auto dt = FD::desc_type;
+					if constexpr (dt == DESCTYPE_PRIMITIVE || dt == DESCTYPE_ENUMERATION || dt == DESCTYPE_BITFIELD || dt == ucsl::reflection::DESCTYPE_CONSTANT) {
+						if (out.kind != ResolvedValue::Kind::NONE || std::strcmp(field.get_name(), name) != 0)
+							return;
+						value.visit([&](const auto& v) {
+							constexpr auto kind = std::decay_t<decltype(v.refl)>::kind;
+							if constexpr (kind == TypeKind::ENUM) { out.kind = ResolvedValue::Kind::SIGNED; out.i = static_cast<long long>(v); }
+							else if constexpr (kind == TypeKind::PRIMITIVE) v.visit([&](const auto& pd) { out = extract_primitive(pd); return 0; });
+							else if constexpr (kind == TypeKind::BITFIELD) v.visit([&](const auto& pd) { out = extract_primitive(pd); return 0; });
+							return 0;
+						});
+					}
+				});
+			}
+			return out;
+		}
+
+		template<typename Acc>
+		static ErasedScope erase_scope(const Acc& acc) {
+			if constexpr (std::is_same_v<Acc, ErasedScope>) return acc;
+			else return ErasedScope{ std::make_shared<const Acc>(acc), &erased_lookup<Acc> };
+		}
+
 		template<accessors::StructureAccessor Parent, accessors::StructureAccessor Root>
 		struct ReflectionBase {
 			const Parent parent;
@@ -319,6 +428,7 @@ namespace ucsl::reflection::providers {
 		template<typename T, accessors::StructureAccessor Parent, accessors::StructureAccessor Root>
 		struct Field : ReflectionBase<Parent, Root> {
 			using ReflectionBase<Parent, Root>::ReflectionBase;
+			using field_decl = T;
 
 			constexpr static const char* get_name() { return T::name; }
 			constexpr auto get_type() const {
@@ -330,6 +440,14 @@ namespace ucsl::reflection::providers {
 			constexpr auto get_type(const accessors::StructureAccessor auto& new_parent) const {
 				if constexpr (!requires_accessors_v<typename T::type>)
 					return Type<typename T::type, NullStructureAccessor, NullStructureAccessor>{ {}, {} };
+				else if constexpr (!uses_custom_resolver_v<typename T::type>) {
+					// Only the parent is erased: the root accessor's type is fixed per document (its own parent is
+					// always null), so it doesn't grow with depth and can stay fully typed for custom resolvers.
+					if constexpr (std::is_same_v<Root, NullStructureAccessor>)
+						return Type<typename T::type, ErasedScope, std::decay_t<decltype(new_parent)>>{ erase_scope(new_parent), new_parent };
+					else
+						return Type<typename T::type, ErasedScope, Root>{ erase_scope(new_parent), this->root };
+				}
 				else if constexpr (std::is_same_v<Root, NullStructureAccessor>)
 					return Type<typename T::type, std::decay_t<decltype(new_parent)>, std::decay_t<decltype(new_parent)>>{ new_parent, new_parent };
 				else
@@ -641,7 +759,8 @@ namespace ucsl::reflection::providers {
 
 		template<typename Resolver, typename Parent, typename Root>
 		static typename Resolver::result resolve_field_resolver(const Parent& parent, const Root& root) {
-			if constexpr (Resolver::scope == RESOLVER_SCOPE_PARENT) return _resolve_field_resolver<Resolver, Parent>(parent);
+			if constexpr (Resolver::scope == RESOLVER_SCOPE_PARENT && std::is_same_v<Parent, ErasedScope>) return parent.get(Resolver::field).template as<typename Resolver::result>();
+			else if constexpr (Resolver::scope == RESOLVER_SCOPE_PARENT) return _resolve_field_resolver<Resolver, Parent>(parent);
 			else if constexpr (Resolver::scope == RESOLVER_SCOPE_ROOT) return _resolve_field_resolver<Resolver, Root>(root);
 			else static_assert(false, "unsupported resolver scope");
 		}
