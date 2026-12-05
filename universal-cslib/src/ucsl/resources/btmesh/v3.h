@@ -11,11 +11,11 @@ namespace ucsl::resources::btmesh::v3 {
         };
 
         Type type;
-        unsigned char surfaceLayer;
-        unsigned int surfaceTypeFlag;
-        math::Vector3 position;
-        math::Quaternion rotation;
-        math::Vector3 dimensions;
+        unsigned char layer;
+        unsigned int material;
+        math::Position position;
+        math::Rotation rotation;
+        math::Position dimensions;
     };
 
     struct Shape {
@@ -35,13 +35,13 @@ namespace ucsl::resources::btmesh::v3 {
         unsigned int vertexCount;
         unsigned int faceCount;
         unsigned int bvhSize;
-        unsigned int typeCount;
+        unsigned int materialCount;
         unsigned int unk0;
         unsigned int unk1;
         math::Vector3* vertices;
         Face* faces;
         void* bvh;
-        unsigned int* types;
+        unsigned int* materials;
     };
 
     struct BtMeshData {
