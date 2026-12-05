@@ -17,13 +17,13 @@ namespace ucsl::resources::scfnt::v1000::reflections {
         field<short, "spacing">
     >>;
 
-    using Character = structure<impl::Character, "Character", void,
+    struct Character : simplerfl::nominal<structure<impl::Character, "Character", void,
         field<wchar_t, "character">,
         field<unsigned short, "subCharCount">,
         field<dynamic_carray<SubCharacter, field_resolver<unsigned short, "subCharCount">>*, "subChars">
-    >;
+    >> {};
 
-    using ScfntData = structure<impl::ScfntData, "ScfntData", void,
+    struct ScfntData : simplerfl::nominal<structure<impl::ScfntData, "ScfntData", void,
         field<unsigned int, "magic">,
         field<unsigned int, "version">,
         field<const char*, "fontName">,
@@ -31,7 +31,7 @@ namespace ucsl::resources::scfnt::v1000::reflections {
         field<unsigned int, "charCount">,
         field<unsigned long long, "ttfDataSize">,
         field<dynamic_carray<char, field_resolver<unsigned long long, "ttfDataSize">>, "ttfData">
-    >;
+    >> {};
 }
 
 namespace simplerfl {

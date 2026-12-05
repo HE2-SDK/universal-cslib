@@ -10,7 +10,7 @@ namespace ucsl::resources::material::v3::reflections {
 
 	namespace impl = ucsl::resources::material::v3;
 
-    using TextureWrapMode = enumeration<impl::TextureWrapMode, "TextureWrapMode", unsigned char,
+    struct TextureWrapMode : simplerfl::nominal<enumeration<impl::TextureWrapMode, "TextureWrapMode", unsigned char,
         option<"REPEAT">,
         option<"MIRROR">,
         option<"CLAMP">,
@@ -18,22 +18,22 @@ namespace ucsl::resources::material::v3::reflections {
         option<"BORDER">,
         option<"UNK5">,
         option<"UNK6">
-    >;
+    >> {};
 
-    using BlendMode = enumeration<impl::BlendMode, "BlendMode", unsigned char,
+    struct BlendMode : simplerfl::nominal<enumeration<impl::BlendMode, "BlendMode", unsigned char,
         option<"MIX">,
         option<"ADD">,
         option<"MULTIPLY">,
         option<"SUBTRACT">
-    >;
+    >> {};
 
-    using TextureData = structure<impl::TextureData, "TextureData", void,
+    struct TextureData : simplerfl::nominal<structure<impl::TextureData, "TextureData", void,
         field<const char*, "name">,
         field<unsigned char, "texCoordIndex">,
         field<TextureWrapMode, "wrapModeU">,
         field<TextureWrapMode, "wrapModeV">,
         field<const char*, "type">
-    >;
+    >> {};
 
     template<typename T>
     using MaterialParamData = structure<impl::MaterialParamData<T>, "MaterialParamData", void,
@@ -45,7 +45,7 @@ namespace ucsl::resources::material::v3::reflections {
         field<dynamic_carray<T[4], field_resolver<unsigned char, "valueCount">>*, "values">
     >;
 
-    using ContextsData = structure<impl::ContextsData, "ContextsData", void,
+    struct ContextsData : simplerfl::nominal<structure<impl::ContextsData, "ContextsData", void,
         field<const char*, "shaderName">,
         field<const char*, "subShaderName">,
         field<dynamic_carray<const char*, field_resolver<unsigned char, "textureCount">>*, "textureNames">,
@@ -61,7 +61,7 @@ namespace ucsl::resources::material::v3::reflections {
         field<dynamic_carray<MaterialParamData<float>*, field_resolver<unsigned char, "floatParamCount">>*, "floatParams">,
         field<dynamic_carray<MaterialParamData<unsigned int>*, field_resolver<unsigned char, "uintParamCount">>*, "uintParams">,
         field<dynamic_carray<MaterialParamData<bool>*, field_resolver<unsigned char, "boolParamCount">>*, "boolParams">
-    >;
+    >> {};
 }
 
 namespace simplerfl {

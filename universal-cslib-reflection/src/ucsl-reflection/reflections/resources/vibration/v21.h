@@ -10,27 +10,27 @@ namespace ucsl::resources::vibration::v21::reflections {
 
 	namespace impl = ucsl::resources::vibration::v21;
 
-    using Sound = structure<impl::Sound, "Sound", void,
+    struct Sound : simplerfl::nominal<structure<impl::Sound, "Sound", void,
         field<const char*, "name">,
         field<char, "unk0">,
         field<char, "unk1">
-    >;
+    >> {};
 
-    using VibrationKeyframe = structure<impl::VibrationKeyframe, "VibrationKeyframe", void,
+    struct VibrationKeyframe : simplerfl::nominal<structure<impl::VibrationKeyframe, "VibrationKeyframe", void,
         field<float, "time">,
         field<float, "intensity">,
         field<int, "flags">,
         field<float[2], "unk1">,
         field<float[2], "unk2">
-    >;
+    >> {};
 
-    using VibrationMotor = structure<impl::VibrationMotor, "VibrationMotor", void,
+    struct VibrationMotor : simplerfl::nominal<structure<impl::VibrationMotor, "VibrationMotor", void,
         field<char, "motorId">,
         field<unsigned int, "keyframeCount">,
         field<dynamic_carray<VibrationKeyframe, field_resolver<unsigned int, "keyframeCount">>*, "keyframes">
-    >;
+    >> {};
 
-    using Vibration = structure<impl::Vibration, "Vibration", void,
+    struct Vibration : simplerfl::nominal<structure<impl::Vibration, "Vibration", void,
         field<const char*, "name">,
         field<char, "unk0">,
         field<unsigned char, "motorCount">,
@@ -39,14 +39,14 @@ namespace ucsl::resources::vibration::v21::reflections {
         field<dynamic_carray<VibrationMotor, field_resolver<unsigned char, "motorCount">>*, "motors">,
         field<Sound*, "sound">,
         field<int64_t, "unk4">
-    >;
+    >> {};
 
-    using VibData = structure<impl::VibData, "VibData", void,
+    struct VibData : simplerfl::nominal<structure<impl::VibData, "VibData", void,
         field<unsigned int, "magic">,
         field<unsigned int, "version">,
         field<unsigned int, "vibrationCount">,
         field<dynamic_carray<Vibration, field_resolver<unsigned int, "vibrationCount">>*, "vibrations">
-    >;
+    >> {};
 }
 
 namespace simplerfl {

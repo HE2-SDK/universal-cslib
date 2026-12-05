@@ -10,12 +10,12 @@ namespace ucsl::resources::vertex_animation_texture::v1_rangers::reflections {
 
     namespace impl = ::ucsl::resources::vertex_animation_texture::v1_rangers;
 
-    using VertexAnimationTextureRangeData = structure<impl::VertexAnimationTextureRangeData, "VertexAnimationTextureRangeData", void,
+    struct VertexAnimationTextureRangeData : simplerfl::nominal<structure<impl::VertexAnimationTextureRangeData, "VertexAnimationTextureRangeData", void,
         field<float, "min">,
         field<float, "max">
-    >;
+    >> {};
 
-    using VertexAnimationTextureData = structure<impl::VertexAnimationTextureData, "VertexAnimationTextureData", void,
+    struct VertexAnimationTextureData : simplerfl::nominal<structure<impl::VertexAnimationTextureData, "VertexAnimationTextureData", void,
         field<constant<unsigned int, 1>, "version">,
         field<const char*, "textureName">,
         field<const char*, "normalTextureName">,
@@ -23,7 +23,7 @@ namespace ucsl::resources::vertex_animation_texture::v1_rangers::reflections {
         field<VertexAnimationTextureRangeData, "positionRange">,
         field<unsigned int, "fps">,
         field<unsigned int, "frameCount">
-    >;
+    >> {};
 }
 
 namespace simplerfl {

@@ -15,23 +15,23 @@ namespace ucsl::resources::swif::v4::reflections {
 	using Vector3 = math::Position;
 	using Matrix34 = math::Matrix34;
 	using Matrix44 = math::Matrix44;
-	using Rotation3 = structure<impl::Rotation3, "Rotation3", void,
+	struct Rotation3 : simplerfl::nominal<structure<impl::Rotation3, "Rotation3", void,
 		field<int, "x">,
 		field<int, "y">,
 		field<int, "z">
-	>;
+	>> {};
 
 	using Color = colors::Color8RGBA;
 
 	// User data
-	using EDataType = enumeration<impl::SRS_DATA::Type, "EDataType", unsigned int,
+	struct EDataType : simplerfl::nominal<enumeration<impl::SRS_DATA::Type, "EDataType", unsigned int,
 		option<"BOOL">,
 		option<"INT">,
 		option<"UINT">,
 		option<"FLOAT">,
 		option<"UNK">,
 		option<"STRING">
-	>;
+	>> {};
 
 	inline size_t get_data_value_ptr_idx(const impl::SRS_DATA::Type& type) {
 		switch (type) {
@@ -44,26 +44,26 @@ namespace ucsl::resources::swif::v4::reflections {
 		}
 	}
 
-	using SRS_DATA_VALUE_PTR = unionof<impl::SRS_DATA_VALUE_PTR, "SRS_CASTNODE_PTR", selector_resolver<size_t, field_resolver<impl::SRS_DATA::Type, "type">>::impl<get_data_value_ptr_idx>,
+	struct SRS_DATA_VALUE_PTR : simplerfl::nominal<unionof<impl::SRS_DATA_VALUE_PTR, "SRS_CASTNODE_PTR", selector_resolver<size_t, field_resolver<impl::SRS_DATA::Type, "type">>::impl<get_data_value_ptr_idx>,
 		field<bool*, "b">,
 		field<int*, "i32">,
 		field<unsigned int*, "u32">,
 		field<float*, "float">,
 		field<const char*, "u32">
-	>;
+	>> {};
 
-	using SRS_DATA = structure<impl::SRS_DATA, "SRS_DATA", void,
+	struct SRS_DATA : simplerfl::nominal<structure<impl::SRS_DATA, "SRS_DATA", void,
 		field<const char*, "name">,
 		field<EDataType, "type">,
 		field<SRS_DATA_VALUE_PTR, "value">
-	>;
+	>> {};
 
-	using SRS_USERDATA = structure<impl::SRS_USERDATA, "SRS_USERDATA", void,
+	struct SRS_USERDATA : simplerfl::nominal<structure<impl::SRS_USERDATA, "SRS_USERDATA", void,
 		field<unsigned int, "count">,
 		field<dynamic_carray<SRS_DATA, field_resolver<unsigned int, "count">>*, "items">
-	>;
+	>> {};
 
-	using ECurveType = enumeration<impl::ECurveType, "ECurveType", unsigned short,
+	struct ECurveType : simplerfl::nominal<enumeration<impl::ECurveType, "ECurveType", unsigned short,
 		option<"TranslationX">,
 		option<"TranslationY">,
 		option<"TranslationZ">,
@@ -109,16 +109,16 @@ namespace ucsl::resources::swif::v4::reflections {
 		option<"IlluminationColorG">,
 		option<"IlluminationColorB">,
 		option<"IlluminationColorA">
-	>;
+	>> {};
 
-	using EInterpolationType = enumeration<impl::EInterpolationType, "EInterpolationType", unsigned short,
+	struct EInterpolationType : simplerfl::nominal<enumeration<impl::EInterpolationType, "EInterpolationType", unsigned short,
 		option<"CONSTANT">,
 		option<"LINEAR">,
 		option<"HERMITE">,
 		option<"INDIVIDUAL">
-	>;
+	>> {};
 
-	using ETrackDataType = enumeration<impl::ETrackDataType, "ETrackDataType", unsigned int,
+	struct ETrackDataType : simplerfl::nominal<enumeration<impl::ETrackDataType, "ETrackDataType", unsigned int,
 		option<"UNKNOWN">,
 		option<"FLOAT">,
 		option<"INDEX">,
@@ -128,16 +128,16 @@ namespace ucsl::resources::swif::v4::reflections {
 		option<"UNK_FLOAT">,
 		option<"UNK_DOUBLE">,
 		option<"UNK_CHAR">
-	>;
+	>> {};
 
 	using ETrackRepeatType = enumeration < impl::ETrackRepeatType, "ETrackRepeatType", unsigned int,
 		option<"ONCE">,
 		option<"REPEAT">
 	>;
 
-	using SRS_KEYFRAME = structure<impl::SRS_KEYFRAME, "SRS_KEYFRAME", void,
+	struct SRS_KEYFRAME : simplerfl::nominal<structure<impl::SRS_KEYFRAME, "SRS_KEYFRAME", void,
 		field<unsigned int, "frame">
-	>;
+	>> {};
 
 	template<typename T>
 	using Key = structure<impl::Key<T>, "Key", SRS_KEYFRAME,
@@ -200,7 +200,7 @@ namespace ucsl::resources::swif::v4::reflections {
 		}
 	}
 
-	using SRS_KEYFRAME_PTR = unionof<impl::SRS_KEYFRAME_PTR, "SRS_KEYFRAME_PTR", selector_resolver<size_t, field_resolver<unsigned int, "flags">>::impl<get_keyframe_ptr_idx>,
+	struct SRS_KEYFRAME_PTR : simplerfl::nominal<unionof<impl::SRS_KEYFRAME_PTR, "SRS_KEYFRAME_PTR", selector_resolver<size_t, field_resolver<unsigned int, "flags">>::impl<get_keyframe_ptr_idx>,
         field<dynamic_carray<Key<float>, field_resolver<unsigned short, "keyCount">>*, "constantFloat">,
         field<dynamic_carray<Key<int>, field_resolver<unsigned short, "keyCount">>*, "constantIndex">,
         field<dynamic_carray<Key<int>, field_resolver<unsigned short, "keyCount">>*, "constantInt">,
@@ -224,9 +224,9 @@ namespace ucsl::resources::swif::v4::reflections {
         field<dynamic_carray<KeyIndividual<int>, field_resolver<unsigned short, "keyCount">>*, "individualInt">,
         field<dynamic_carray<KeyIndividual<bool>, field_resolver<unsigned short, "keyCount">>*, "individualBool">,
         field<dynamic_carray<KeyIndividual<Color>, field_resolver<unsigned short, "keyCount">>*, "individualColor">
-	>;
+	>> {};
 
-	using SRS_TRACK = structure<impl::SRS_TRACK, "SRS_TRACK", void,
+	struct SRS_TRACK : simplerfl::nominal<structure<impl::SRS_TRACK, "SRS_TRACK", void,
 		field<ECurveType, "trackType">,
 		field<unsigned short, "keyCount">,
 		field<bitfield<unsigned int,
@@ -237,15 +237,15 @@ namespace ucsl::resources::swif::v4::reflections {
 		field<unsigned int, "firstFrame">,
 		field<unsigned int, "lastFrame">,
 		field<SRS_KEYFRAME_PTR, "keyFrames">
-	>;
+	>> {};
 
-	using SRS_MOTION = structure<impl::SRS_MOTION, "SRS_MOTION", void,
+	struct SRS_MOTION : simplerfl::nominal<structure<impl::SRS_MOTION, "SRS_MOTION", void,
 		field<unsigned short, "castId">,
 		field<unsigned short, "trackCount">,
 		field<dynamic_carray<SRS_TRACK, field_resolver<unsigned short, "trackCount">>*, "tracks">
-	>;
+	>> {};
 
-	using SRS_ANIMATION = structure<impl::SRS_ANIMATION, "SRS_ANIMATION", void,
+	struct SRS_ANIMATION : simplerfl::nominal<structure<impl::SRS_ANIMATION, "SRS_ANIMATION", void,
 		field<const char*, "name">,
 		field<unsigned int, "id">,
 		field<unsigned int, "motionCount">,
@@ -253,24 +253,24 @@ namespace ucsl::resources::swif::v4::reflections {
 		field<dynamic_carray<SRS_MOTION, field_resolver<unsigned int, "motionCount">>*, "motions">,
 		field<SRS_USERDATA*, "userData">,
 		field<bool, "isLooping">
-	>;
+	>> {};
 
 	// Crops
-	using SRS_CROP = structure<impl::SRS_CROP, "SRS_CROP", void,
+	struct SRS_CROP : simplerfl::nominal<structure<impl::SRS_CROP, "SRS_CROP", void,
 		field<float, "left">,
 		field<float, "top">,
 		field<float, "right">,
 		field<float, "bottom">
-	>;
+	>> {};
 
-	using SRS_CROPREF = structure<impl::SRS_CROPREF, "SRS_CROPREF", void,
+	struct SRS_CROPREF : simplerfl::nominal<structure<impl::SRS_CROPREF, "SRS_CROPREF", void,
 		field<short, "textureListIndex">,
 		field<short, "textureIndex">,
 		field<short, "cropIndex">
-	>;
+	>> {};
 
 	// Textures
-	using SRS_TEXTURE = structure<impl::SRS_TEXTURE, "SRS_TEXTURE", void,
+	struct SRS_TEXTURE : simplerfl::nominal<structure<impl::SRS_TEXTURE, "SRS_TEXTURE", void,
 		field<const char*, "filename">,
 		field<unsigned int, "id">,
 		field<unsigned short, "width">,
@@ -279,22 +279,22 @@ namespace ucsl::resources::swif::v4::reflections {
 		field<unsigned int, "cropCount">,
 		field<dynamic_carray<SRS_CROP, field_resolver<unsigned int, "cropCount">>*, "crops">,
 		field<SRS_USERDATA*, "userData">
-	>;
+	>> {};
 
-	using SRS_TEXTURELIST = structure<impl::SRS_TEXTURELIST, "SRS_TEXTURELIST", void,
+	struct SRS_TEXTURELIST : simplerfl::nominal<structure<impl::SRS_TEXTURELIST, "SRS_TEXTURELIST", void,
 		field<const char*, "name">,
 		field<unsigned int, "textureCount">,
 		field<dynamic_carray<SRS_TEXTURE, field_resolver<unsigned int, "textureCount">>*, "textures">,
 		field<SRS_USERDATA*, "userData">
-	>;
+	>> {};
 
 	// Fonts
-	using SRS_CHARACTER_MAPPING = structure<impl::SRS_CHARACTER_MAPPING, "SRS_CHARACTER_MAPPING", void,
+	struct SRS_CHARACTER_MAPPING : simplerfl::nominal<structure<impl::SRS_CHARACTER_MAPPING, "SRS_CHARACTER_MAPPING", void,
 		field<unsigned short, "character">,
 		field<SRS_CROPREF, "cropRef">
-	>;
+	>> {};
 
-	using SRS_FONT = structure<impl::SRS_FONT, "SRS_FONT", void,
+	struct SRS_FONT : simplerfl::nominal<structure<impl::SRS_FONT, "SRS_FONT", void,
 		field<const char*, "name">,
 		field<unsigned int, "id">,
 		field<unsigned int, "unk1">,
@@ -303,16 +303,16 @@ namespace ucsl::resources::swif::v4::reflections {
 		field<dynamic_carray<SRS_CHARACTER_MAPPING, field_resolver<unsigned short, "characterCount">>*, "characters">,
 		field<unsigned long long, "unk4">,
 		field<SRS_USERDATA*, "userData">
-	>;
+	>> {};
 
 	// Text
-	using ETextDataVerticalAlignment = enumeration<impl::SRS_TEXTDATA::VerticalAlignment, "ETextDataVerticalAlignment", unsigned int,
+	struct ETextDataVerticalAlignment : simplerfl::nominal<enumeration<impl::SRS_TEXTDATA::VerticalAlignment, "ETextDataVerticalAlignment", unsigned int,
 		option<"TOP">,
 		option<"CENTER">,
 		option<"BOTTOM">
-	>;
+	>> {};
 
-	using SRS_TEXTDATA = structure<impl::SRS_TEXTDATA, "SRS_TEXTDATA", void,
+	struct SRS_TEXTDATA : simplerfl::nominal<structure<impl::SRS_TEXTDATA, "SRS_TEXTDATA", void,
 		field<bitfield<unsigned int,
 			component<bool, "wrap", 0, 1>,
 			component<bool, "disableLineHeight", 1, 1>,
@@ -330,39 +330,39 @@ namespace ucsl::resources::swif::v4::reflections {
 		field<short, "tracking">,
 		field<short, "lineHeight">,
 		field<weak<SRS_FONT*>, "font">
-	>;
+	>> {};
 
 	// Effects
-	using EEffectType = enumeration<impl::EEffectType, "EEffectType", unsigned int,
+	struct EEffectType : simplerfl::nominal<enumeration<impl::EEffectType, "EEffectType", unsigned int,
 		option<"NONE">,
 		option<"BLUR">,
 		option<"REFLECT">
-	>;
+	>> {};
 
-	using ERenderMode = enumeration<impl::ERenderMode, "ERenderMode", unsigned int,
+	struct ERenderMode : simplerfl::nominal<enumeration<impl::ERenderMode, "ERenderMode", unsigned int,
 		option<"UNK0">,
 		option<"OVERRIDE">,
 		option<"UNK1">,
 		option<"UNK2">
-	>;
+	>> {};
 
-	using ECropBlendMode = enumeration<impl::ECropBlendMode, "ECropBlendMode", unsigned int,
+	struct ECropBlendMode : simplerfl::nominal<enumeration<impl::ECropBlendMode, "ECropBlendMode", unsigned int,
 		option<"CROP0">,
 		option<"CROP1">,
 		option<"MODULATE">,
 		option<"ALPHA_BLEND">
-	>;
+	>> {};
 
-	using EBlendMode = enumeration<impl::EBlendMode, "EBlendMode", unsigned int,
+	struct EBlendMode : simplerfl::nominal<enumeration<impl::EBlendMode, "EBlendMode", unsigned int,
 		option<"DEFAULT">,
 		option<"ADD">,
 		option<"SUBTRACT">,
 		option<"MULTIPLY">,
 		option<"DEFAULT_NO_ALPHA">,
 		option<"OVERRIDE">
-	>;
+	>> {};
 
-	using EPivotType = enumeration<impl::EPivotType, "EPivotType", unsigned int,
+	struct EPivotType : simplerfl::nominal<enumeration<impl::EPivotType, "EPivotType", unsigned int,
 		option<"TOP_LEFT">,
 		option<"TOP_CENTER">,
 		option<"TOP_RIGHT">,
@@ -373,18 +373,18 @@ namespace ucsl::resources::swif::v4::reflections {
 		option<"BOTTOM_CENTER">,
 		option<"BOTTOM_RIGHT">,
 		option<"CUSTOM">
-	>;
+	>> {};
 
-	using EOrientation = enumeration<impl::EOrientation, "EOrientation", unsigned int,
+	struct EOrientation : simplerfl::nominal<enumeration<impl::EOrientation, "EOrientation", unsigned int,
 		option<"UP">,
 		option<"LEFT">,
 		option<"DOWN">,
 		option<"RIGHT">
-	>;
+	>> {};
 
-	using SRS_EFFECT = structure<impl::SRS_EFFECT, "SRS_EFFECT", void>;
+	struct SRS_EFFECT : simplerfl::nominal<structure<impl::SRS_EFFECT, "SRS_EFFECT", void>> {};
 
-	using SRS_BLUR = structure<impl::SRS_BLUR, "SRS_BLUR", SRS_EFFECT,
+	struct SRS_BLUR : simplerfl::nominal<structure<impl::SRS_BLUR, "SRS_BLUR", SRS_EFFECT,
 		field<unsigned int, "unk1">,
 		field<unsigned int, "unk2">,
 		field<unsigned int, "cropCount">,
@@ -395,11 +395,11 @@ namespace ucsl::resources::swif::v4::reflections {
 			component<bool, "hide", 12, 1>
 		>, "flags">,
 		field<Color, "color">
-	>;
+	>> {};
 
-	using SRS_BLUR3D = structure<impl::SRS_BLUR3D, "SRS_BLUR3D", SRS_BLUR>;
+	struct SRS_BLUR3D : simplerfl::nominal<structure<impl::SRS_BLUR3D, "SRS_BLUR3D", SRS_BLUR>> {};
 
-	using SRS_REFLECT = structure<impl::SRS_REFLECT, "SRS_REFLECT", SRS_EFFECT,
+	struct SRS_REFLECT : simplerfl::nominal<structure<impl::SRS_REFLECT, "SRS_REFLECT", SRS_EFFECT,
 		field<unsigned int, "unk1">,
 		field<unsigned int, "unk2">,
 		field<unsigned int, "unk3">,
@@ -412,30 +412,30 @@ namespace ucsl::resources::swif::v4::reflections {
 			component<bool, "hide", 12, 1>
 		>, "flags">,
 		field<Color, "color">
-	>;
+	>> {};
 
-	using SRS_REFLECT3D = structure<impl::SRS_REFLECT3D, "SRS_REFLECT3D", SRS_REFLECT>;
+	struct SRS_REFLECT3D : simplerfl::nominal<structure<impl::SRS_REFLECT3D, "SRS_REFLECT3D", SRS_REFLECT>> {};
 
 	// Transforms
-	using SRS_TRS_BASE = structure<impl::SRS_TRS_BASE, "SRS_TRS_BASE", void,
+	struct SRS_TRS_BASE : simplerfl::nominal<structure<impl::SRS_TRS_BASE, "SRS_TRS_BASE", void,
 		field<Color, "materialColor">,
 		field<Color, "illuminationColor">,
 		field<bool, "display">
-	>;
+	>> {};
 
-	using SRS_TRS2D = structure<impl::SRS_TRS2D, "SRS_TRS2D", SRS_TRS_BASE,
+	struct SRS_TRS2D : simplerfl::nominal<structure<impl::SRS_TRS2D, "SRS_TRS2D", SRS_TRS_BASE,
 		field<Vector2, "position">,
 		field<int, "rotation">,
 		field<Vector2, "scale">,
 		field<unsigned int, "unkX">,
 		field<unsigned int, "unkY">
-	>;
+	>> {};
 
-	using SRS_TRS3D = structure<impl::SRS_TRS3D, "SRS_TRS3D", SRS_TRS_BASE,
+	struct SRS_TRS3D : simplerfl::nominal<structure<impl::SRS_TRS3D, "SRS_TRS3D", SRS_TRS_BASE,
 		field<Vector3, "position">,
 		field<Rotation3, "rotation">,
 		field<Vector3, "scale">
-	>;
+	>> {};
 
 	inline size_t get_effect_ptr_idx(const unsigned int& effectType) {
 		switch (static_cast<impl::EEffectType>(effectType & 0xF)) {
@@ -447,13 +447,13 @@ namespace ucsl::resources::swif::v4::reflections {
 	}
 
 	// Casts
-	using SRS_EFFECT_PTR = unionof<impl::SRS_EFFECT_PTR, "SRS_EFFECT_PTR", selector_resolver<size_t, field_resolver<unsigned int, "effectType">>::impl<get_effect_ptr_idx>,
+	struct SRS_EFFECT_PTR : simplerfl::nominal<unionof<impl::SRS_EFFECT_PTR, "SRS_EFFECT_PTR", selector_resolver<size_t, field_resolver<unsigned int, "effectType">>::impl<get_effect_ptr_idx>,
 		field<SRS_BLUR3D*, "none">,
 		field<SRS_BLUR3D*, "blur">,
 		field<SRS_REFLECT3D*, "reflect">
-	>;
+	>> {};
 
-	using SRS_IMAGECAST = structure<impl::SRS_IMAGECAST, "SRS_IMAGECAST", void,
+	struct SRS_IMAGECAST : simplerfl::nominal<structure<impl::SRS_IMAGECAST, "SRS_IMAGECAST", void,
 		field<bitfield<unsigned int,
 			component<EBlendMode, "blendMode", 0, 4>,
 			component<bool, "mirrorHorizontally", 4, 1>,
@@ -483,9 +483,9 @@ namespace ucsl::resources::swif::v4::reflections {
 			component<EEffectType, "effectType", 0, 4>
 		>, "effectType">,
 		field<SRS_EFFECT_PTR, "effectData">
-	>;
+	>> {};
 
-	using ESliceConstraint = enumeration<impl::ESliceConstraint, "ESliceConstraint", unsigned int,
+	struct ESliceConstraint : simplerfl::nominal<enumeration<impl::ESliceConstraint, "ESliceConstraint", unsigned int,
 		option<"CENTER">,
 		option<"UNK1">,
 		option<"UNK2">,
@@ -496,9 +496,9 @@ namespace ucsl::resources::swif::v4::reflections {
 		option<"UNK7">,
 		option<"UNK8">,
 		option<"UNK9">
-	>;
+	>> {};
 
-	using SRS_SLICE = structure<impl::SRS_SLICE, "SRS_SLICE", void,
+	struct SRS_SLICE : simplerfl::nominal<structure<impl::SRS_SLICE, "SRS_SLICE", void,
 		field<unsigned int, "flags">,
 		field<Vector2, "fixedSize">,
 		field<Color, "materialColor">,
@@ -508,13 +508,13 @@ namespace ucsl::resources::swif::v4::reflections {
 		field<Color, "vertexColorTopRight">,
 		field<Color, "vertexColorBottomRight">,
 		field<short, "cropIndex0">
-	>;
+	>> {};
 
 	inline size_t get_slice_count(const short& h, const short& v) {
 		return h * v;
 	}
 
-	using SRS_SLICECAST = structure<impl::SRS_SLICECAST, "SRS_SLICECAST", void,
+	struct SRS_SLICECAST : simplerfl::nominal<structure<impl::SRS_SLICECAST, "SRS_SLICECAST", void,
 		field<bitfield<unsigned int,
 			component<EBlendMode, "blendMode", 0, 4>,
 			component<bool, "mirrorHorizontally", 4, 1>,
@@ -545,15 +545,15 @@ namespace ucsl::resources::swif::v4::reflections {
 		>, "effectType">,
 		field<SRS_EFFECT_PTR, "effectData">,
 		field<dynamic_carray<SRS_SLICE, selector_resolver<size_t, field_resolver<short, "sliceHorizontalCount">, field_resolver<short, "sliceVerticalCount">>::impl<get_slice_count>>, "slices">
-	>;
+	>> {};
 
-	using SRS_REFERENCECAST = structure<impl::SRS_REFERENCECAST, "SRS_REFERENCECAST", void,
+	struct SRS_REFERENCECAST : simplerfl::nominal<structure<impl::SRS_REFERENCECAST, "SRS_REFERENCECAST", void,
 		field<weak<deferred<impl::SRS_LAYER>*>, "layer">,
 		field<unsigned int, "flags">,
 		field<unsigned int, "animationId">,
 		field<unsigned int, "animationFrame">,
 		field<int, "unk2">
-	>;
+	>> {};
 
 	inline size_t get_cast_ptr_idx(const unsigned int& flags) {
 		switch (static_cast<impl::SRS_CASTNODE::Type>(flags & 0xF)) {
@@ -565,21 +565,21 @@ namespace ucsl::resources::swif::v4::reflections {
 		}
 	}
 
-	using SRS_CAST_PTR = unionof<impl::SRS_CAST_PTR, "SRS_CASTNODE_PTR", selector_resolver<size_t, field_resolver<unsigned int, "flags">>::impl<get_cast_ptr_idx>,
+	struct SRS_CAST_PTR : simplerfl::nominal<unionof<impl::SRS_CAST_PTR, "SRS_CASTNODE_PTR", selector_resolver<size_t, field_resolver<unsigned int, "flags">>::impl<get_cast_ptr_idx>,
 		field<SRS_IMAGECAST*, "none">,
 		field<SRS_IMAGECAST*, "image">,
 		field<SRS_SLICECAST*, "slice">,
 		field<SRS_REFERENCECAST*, "reference">
-	>;
+	>> {};
 
-	using ECastNodeType = enumeration<impl::SRS_CASTNODE::Type, "ECastNodeType", unsigned int,
+	struct ECastNodeType : simplerfl::nominal<enumeration<impl::SRS_CASTNODE::Type, "ECastNodeType", unsigned int,
 		option<"NORMAL">,
 		option<"IMAGE">,
 		option<"SLICE">,
 		option<"REFERENCE">
-	>;
+	>> {};
 
-	using SRS_CASTNODE = structure<impl::SRS_CASTNODE, "SRS_CASTNODE", void,
+	struct SRS_CASTNODE : simplerfl::nominal<structure<impl::SRS_CASTNODE, "SRS_CASTNODE", void,
 		field<const char*, "name">,
 		field<unsigned int, "id">,
 		field<bitfield<unsigned int,
@@ -606,24 +606,24 @@ namespace ucsl::resources::swif::v4::reflections {
 		field<short, "childIndex">,
 		field<short, "siblingIndex">,
 		field<SRS_USERDATA*, "userData">
-	>;
+	>> {};
 
 	inline size_t get_trs_ptr_idx(const unsigned int& flags) {
 		return flags & 0x1 ? 1 : 0;
 	}
 
 	// Layers
-	using SRS_TRS_PTR = unionof<impl::SRS_TRS_PTR, "SRS_TRS_PTR", selector_resolver<size_t, field_resolver<unsigned int, "flags">>::impl<get_trs_ptr_idx>,
+	struct SRS_TRS_PTR : simplerfl::nominal<unionof<impl::SRS_TRS_PTR, "SRS_TRS_PTR", selector_resolver<size_t, field_resolver<unsigned int, "flags">>::impl<get_trs_ptr_idx>,
 		field<dynamic_carray<SRS_TRS2D, field_resolver<int, "castCount">>*, "transforms2d">,
 		field<dynamic_carray<SRS_TRS3D, field_resolver<int, "castCount">>*, "transforms3d">
-	>;
+	>> {};
 
-	using EResolutionMode = enumeration<impl::EResolutionMode, "EResolutionMode", unsigned int,
+	struct EResolutionMode : simplerfl::nominal<enumeration<impl::EResolutionMode, "EResolutionMode", unsigned int,
 		option<"DIRECT">,
 		option<"RESOLUTION_INDEPENDENT">
-	>;
+	>> {};
 
-	using SRS_LAYER = structure<impl::SRS_LAYER, "SRS_LAYER", void,
+	struct SRS_LAYER : simplerfl::nominal<structure<impl::SRS_LAYER, "SRS_LAYER", void,
 		field<const char*, "name">,
 		field<unsigned int, "id">,
 		field<bitfield<unsigned int,
@@ -644,10 +644,10 @@ namespace ucsl::resources::swif::v4::reflections {
 		field<dynamic_carray<SRS_ANIMATION, field_resolver<int, "animationCount">>*, "animations">,
 		field<int, "currentAnimationIndex">,
 		field<SRS_USERDATA*, "userData">
-	>;
+	>> {};
 
 	// Cameras
-	using SRS_CAMERA = structure<impl::SRS_CAMERA, "SRS_CAMERA", void,
+	struct SRS_CAMERA : simplerfl::nominal<structure<impl::SRS_CAMERA, "SRS_CAMERA", void,
 		field<const char*, "name">,
 		field<unsigned int, "id">,
 		field<Vector3, "position">,
@@ -657,10 +657,10 @@ namespace ucsl::resources::swif::v4::reflections {
 		field<float, "farPlane">,
 		field<float, "unk1">,
 		field<SRS_USERDATA*, "userData">
-	>;
+	>> {};
 
 	// Scenes
-	using SRS_SCENE = structure<impl::SRS_SCENE, "SRS_SCENE", void,
+	struct SRS_SCENE : simplerfl::nominal<structure<impl::SRS_SCENE, "SRS_SCENE", void,
 		field<const char*, "name">,
 		field<unsigned int, "id">,
 		field<bitfield<unsigned int,
@@ -674,10 +674,10 @@ namespace ucsl::resources::swif::v4::reflections {
 		field<Color, "backgroundColor">,
 		field<Vector2, "resolution">,
 		field<SRS_USERDATA*, "userData">
-	>;
+	>> {};
 
 	// Projects
-	using SRS_PROJECT = structure<impl::SRS_PROJECT, "SRS_PROJECT", void,
+	struct SRS_PROJECT : simplerfl::nominal<structure<impl::SRS_PROJECT, "SRS_PROJECT", void,
 		field<const char*, "name">,
 		field<unsigned short, "sceneCount">,
 		field<unsigned short, "unk1">,
@@ -691,7 +691,7 @@ namespace ucsl::resources::swif::v4::reflections {
 		field<int, "endFrame">,
 		field<float, "frameRate">,
 		field<SRS_USERDATA*, "userData">
-	>;
+	>> {};
 }
 
 namespace simplerfl {

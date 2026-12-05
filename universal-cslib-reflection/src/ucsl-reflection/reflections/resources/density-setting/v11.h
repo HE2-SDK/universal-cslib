@@ -11,17 +11,17 @@ namespace ucsl::resources::density_setting::v11::reflections {
 	namespace impl = ucsl::resources::density_setting::v11;
 
 	// see 0x140A0DA41 in rangers 1.41
-	using ModelFlag = enumeration<impl::ModelFlag, "ModelFlag", unsigned int,
+	struct ModelFlag : simplerfl::nominal<enumeration<impl::ModelFlag, "ModelFlag", unsigned int,
 		option<"UNK0">,
 		option<"UNK1">
-	>;
+	>> {};
 
-	using Model = structure<impl::Model, "Model", void,
+	struct Model : simplerfl::nominal<structure<impl::Model, "Model", void,
 		field<const char*, "name">,
 		field<unsigned int, "flags">
-	>;
+	>> {};
 
-	using LodGroup = structure<impl::LodGroup, "LodGroup", void,
+	struct LodGroup : simplerfl::nominal<structure<impl::LodGroup, "LodGroup", void,
 		field<unsigned int, "footPoint">,
 		field<unsigned int, "flags">,
 		field<unsigned int, "lodGroupReferenceOffset">,
@@ -34,23 +34,23 @@ namespace ucsl::resources::density_setting::v11::reflections {
 		field<math::Position, "offset">,
 		field<math::Position, "aabb">,
 		field<unsigned int, "id">
-	>;
+	>> {};
 
-	using LodGroupReference = structure<impl::LodGroupReference, "LodGroupReference", void,
+	struct LodGroupReference : simplerfl::nominal<structure<impl::LodGroupReference, "LodGroupReference", void,
 		field<unsigned int, "index">,
 		field<float, "length">,
 		field<unsigned int, "flags">,
 		field<constant<unsigned int, 0>, "padding1">
-	>;
+	>> {};
 
-	using Biome = structure<impl::Biome, "Biome", void,
+	struct Biome : simplerfl::nominal<structure<impl::Biome, "Biome", void,
 		field<unsigned int, "flags">,
 		field<unsigned int, "biomeReferenceOffset">,
 		field<unsigned int, "biomeReferenceCount">,
 		field<unsigned int, "minBiomeReferenceOffset">
-	>;
+	>> {};
 
-	using BiomeReference = structure<impl::BiomeReference, "BiomeReference", void,
+	struct BiomeReference : simplerfl::nominal<structure<impl::BiomeReference, "BiomeReference", void,
 		field<unsigned int, "index">,
 		field<unsigned int, "flags">,
 		field<unsigned int, "probability">,
@@ -63,20 +63,20 @@ namespace ucsl::resources::density_setting::v11::reflections {
 		field<constant<unsigned int, 0>, "padding1">,
 		field<constant<unsigned int, 0>, "padding2">,
 		field<constant<unsigned int, 0>, "padding3">
-	>;
+	>> {};
 
 	// grass names
-	using Unk6Data = structure<impl::Unk6Data, "Unk6Data", void,
+	struct Unk6Data : simplerfl::nominal<structure<impl::Unk6Data, "Unk6Data", void,
 		field<const char*, "name">,
 		field<unsigned int, "unk1">,
 		field<unsigned int, "unk2">,
 		field<unsigned int, "unk3">,
 		field<unsigned int, "unk4">
-	>;
+	>> {};
 
 	// further to be reversed at 0x14C4D884F
 	// see 0x1543216E0 and 0x14C4D8745
-	using CollisionData = structure<impl::CollisionData, "CollisionData", void,
+	struct CollisionData : simplerfl::nominal<structure<impl::CollisionData, "CollisionData", void,
 		field<math::Position, "offset">,
 		field<math::Rotation, "rotation">,
 		field<float, "radius">,
@@ -88,10 +88,10 @@ namespace ucsl::resources::density_setting::v11::reflections {
 		field<unsigned short, "idUpperUnk2">,
 		field<unsigned int, "idLower">,
 		field<int, "soundEffectIndex">
-	>;
+	>> {};
 
 	// unk9, 10, 11 and 12 seem unused
-	using DensitySettingData = structure<impl::DensitySettingData, "DensitySettingData", void,
+	struct DensitySettingData : simplerfl::nominal<structure<impl::DensitySettingData, "DensitySettingData", void,
 		field<constant<unsigned int, 0x43445347>, "magic">,
 		field<constant<unsigned int, 11>, "version">,
 		field<float, "width">,
@@ -134,7 +134,7 @@ namespace ucsl::resources::density_setting::v11::reflections {
 		field<int, "lodGroupSoundEffectIndexCount">,
 		field<dynamic_carray<const char*, field_resolver<int, "soundEffectCount">>*, "soundEffects">,
 		field<int, "soundEffectCount">
-	>;
+	>> {};
 }
 
 namespace simplerfl {

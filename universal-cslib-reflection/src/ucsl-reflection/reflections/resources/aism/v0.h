@@ -10,32 +10,32 @@ namespace ucsl::resources::aism::v0::reflections {
 
 	namespace impl = ::ucsl::resources::aism::v0;
 
-    using FixedBoolConditionArgumentValue = structure<impl::ConditionData::FixedBoolArgumentValue, "FixedBoolConditionArgumentValue", void,
+    struct FixedBoolConditionArgumentValue : simplerfl::nominal<structure<impl::ConditionData::FixedBoolArgumentValue, "FixedBoolConditionArgumentValue", void,
         field<bool, "value">
-    >;
+    >> {};
 
-    using FixedIntConditionArgumentValue = structure<impl::ConditionData::FixedIntArgumentValue, "FixedIntConditionArgumentValue", void,
+    struct FixedIntConditionArgumentValue : simplerfl::nominal<structure<impl::ConditionData::FixedIntArgumentValue, "FixedIntConditionArgumentValue", void,
         field<int, "value">
-    >;
+    >> {};
 
-    using FixedFloatConditionArgumentValue = structure<impl::ConditionData::FixedFloatArgumentValue, "FixedFloatConditionArgumentValue", void,
+    struct FixedFloatConditionArgumentValue : simplerfl::nominal<structure<impl::ConditionData::FixedFloatArgumentValue, "FixedFloatConditionArgumentValue", void,
         field<float, "value">
-    >;
+    >> {};
 
-    using RandomIntConditionArgumentValue = structure<impl::ConditionData::RandomIntArgumentValue, "RandomIntConditionArgumentValue", void,
+    struct RandomIntConditionArgumentValue : simplerfl::nominal<structure<impl::ConditionData::RandomIntArgumentValue, "RandomIntConditionArgumentValue", void,
         field<int, "lowerBound">,
         field<int, "upperBound">
-    >;
+    >> {};
 
-    using RandomFloatConditionArgumentValue = structure<impl::ConditionData::RandomFloatArgumentValue, "RandomFloatConditionArgumentValue", void,
+    struct RandomFloatConditionArgumentValue : simplerfl::nominal<structure<impl::ConditionData::RandomFloatArgumentValue, "RandomFloatConditionArgumentValue", void,
         field<float, "lowerBound">,
         field<float, "upperBound">
-    >;
+    >> {};
 
-    using AttributeConditionArgumentValue = structure<impl::ConditionData::AttributeArgumentValue, "AttributeConditionArgumentValue", void,
+    struct AttributeConditionArgumentValue : simplerfl::nominal<structure<impl::ConditionData::AttributeArgumentValue, "AttributeConditionArgumentValue", void,
         field<const char*, "name">,
         field<const char*, "propertyName">
-    >;
+    >> {};
 
     union ConditionArgumentValueImpl {
         impl::ConditionData::FixedBoolArgumentValue fixedBool;
@@ -81,7 +81,7 @@ namespace ucsl::resources::aism::v0::reflections {
     //    field<AttributeConditionArgumentValue*, "attribute">
     //>;
 
-    using ConditionArgumentType = enumeration<impl::ConditionData::ArgumentType, "ConditionArgumentType", unsigned char,
+    struct ConditionArgumentType : simplerfl::nominal<enumeration<impl::ConditionData::ArgumentType, "ConditionArgumentType", unsigned char,
         option<"FIXED_BOOL">,
         option<"FIXED_INT">,
         option<"FIXED_FLOAT">,
@@ -91,50 +91,50 @@ namespace ucsl::resources::aism::v0::reflections {
         option<"ATTRIBUTE_BOOL">,
         option<"ATTRIBUTE_INT">,
         option<"ATTRIBUTE_FLOAT">
-    >;
+    >> {};
 
-    using ConditionOperator = enumeration<impl::ConditionData::Operator, "ConditionOperator", unsigned char,
+    struct ConditionOperator : simplerfl::nominal<enumeration<impl::ConditionData::Operator, "ConditionOperator", unsigned char,
         option<"GREATER_THAN">,
         option<"GREATER_THAN_OR_EQUAL">,
         option<"LESS_THAN">,
         option<"LESS_THAN_OR_EQUAL">,
         option<"EQUAL">,
         option<"NOT_EQUAL">
-    >;
+    >> {};
 
-    using ConditionData = structure<impl::ConditionData, "ConditionData", void,
+    struct ConditionData : simplerfl::nominal<structure<impl::ConditionData, "ConditionData", void,
         field<ConditionArgumentValue<selector_resolver<size_t, field_resolver<impl::ConditionData::ArgumentType, "lhsType">>::impl<get_argument_value_type>>*, "lhsValue">,
         field<ConditionArgumentType, "lhsType">,
         field<ConditionArgumentValue<selector_resolver<size_t, field_resolver<impl::ConditionData::ArgumentType, "rhsType">>::impl<get_argument_value_type>>*, "rhsValue">,
         field<ConditionArgumentType, "rhsType">,
         field<ConditionOperator, "op">
-    >;
+    >> {};
 
-    using TriggerTriggerType = enumeration<impl::TriggerData::TriggerType, "TriggerTriggerType", unsigned char,
+    struct TriggerTriggerType : simplerfl::nominal<enumeration<impl::TriggerData::TriggerType, "TriggerTriggerType", unsigned char,
         option<"NORMAL">,
         option<"ONLY_WHEN_BOTTOM">,
         option<"ONCE">
-    >;
+    >> {};
 
-    using TriggerConditionType = enumeration<impl::TriggerData::ConditionType, "TriggerConditionType", unsigned char,
+    struct TriggerConditionType : simplerfl::nominal<enumeration<impl::TriggerData::ConditionType, "TriggerConditionType", unsigned char,
         option<"ALL">,
         option<"ANY">
-    >;
+    >> {};
 
-    using TriggerData = structure<impl::TriggerData, "TriggerData", void,
+    struct TriggerData : simplerfl::nominal<structure<impl::TriggerData, "TriggerData", void,
         field<const char*, "targetStateName">,
         field<TriggerTriggerType, "triggerType">,
         field<TriggerConditionType, "conditionType">,
         field<dynamic_carray<ConditionData, field_resolver<unsigned int, "conditionCount">>*, "conditions">,
         field<unsigned int, "conditionCount">
-    >;
+    >> {};
 
-    using ReactionData = structure<impl::ReactionData, "ReactionData", void,
+    struct ReactionData : simplerfl::nominal<structure<impl::ReactionData, "ReactionData", void,
         field<const char*, "name">,
         field<const char*, "targetStateName">
-    >;
+    >> {};
 
-	using StateData = structure<impl::StateData, "StateData", void,
+	struct StateData : simplerfl::nominal<structure<impl::StateData, "StateData", void,
         field<const char*, "name">,
         field<const char*, "type">,
         field<int, "superState">,
@@ -143,12 +143,12 @@ namespace ucsl::resources::aism::v0::reflections {
         field<unsigned int, "triggerCount">,
         field<dynamic_carray<ReactionData, field_resolver<unsigned int, "reactionCount">>*, "reactions">,
         field<unsigned int, "reactionCount">
-	>;
+	>> {};
 
-	using AIStateMachineData = structure<impl::AIStateMachineData, "AIStateMachineData", void,
+	struct AIStateMachineData : simplerfl::nominal<structure<impl::AIStateMachineData, "AIStateMachineData", void,
         field<dynamic_carray<StateData, field_resolver<unsigned int, "stateCount">>*, "states">,
 		field<unsigned int, "stateCount">
-	>;
+	>> {};
 }
 
 namespace simplerfl {

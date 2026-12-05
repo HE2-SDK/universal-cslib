@@ -10,11 +10,11 @@ namespace ucsl::resources::path::v200::reflections {
 
 	namespace impl = ucsl::resources::path::v200;
 
-	using TagType = enumeration<impl::TagType, "TagType", unsigned int,
+	struct TagType : simplerfl::nominal<enumeration<impl::TagType, "TagType", unsigned int,
 		option<"UINT">,
 		option<"UNK1">,
 		option<"STRING">
-	>;
+	>> {};
 
 	inline size_t get_tag_value_idx(const impl::TagType& type) {
 		switch (type) {
@@ -23,18 +23,18 @@ namespace ucsl::resources::path::v200::reflections {
 		}
 	}
 
-	using TagValue = unionof<impl::TagValue, "TagValue", selector_resolver<size_t, field_resolver<impl::TagType, "type">>::impl<get_tag_value_idx>,
+	struct TagValue : simplerfl::nominal<unionof<impl::TagValue, "TagValue", selector_resolver<size_t, field_resolver<impl::TagType, "type">>::impl<get_tag_value_idx>,
 		field<unsigned int, "uintValue">,
 		field<const char*, "stringValue">
-	>;
+	>> {};
 
-	using TagData = structure<impl::TagData, "TagData", void,
+	struct TagData : simplerfl::nominal<structure<impl::TagData, "TagData", void,
 		field<const char*, "name">,
 		field<TagType, "type">,
 		field<TagValue, "value">
-	>;
+	>> {};
 
-	using PathData = structure<impl::PathData, "PathData", void,
+	struct PathData : simplerfl::nominal<structure<impl::PathData, "PathData", void,
 		field<const char*, "name">,
 		field<bool, "unk1">,
 		field<unsigned short, "nodeCount">,
@@ -52,14 +52,14 @@ namespace ucsl::resources::path::v200::reflections {
 		field<dynamic_carray<TagData, field_resolver<unsigned short, "tagCount">>*, "tags">,
 		field<unsigned short, "unk3">,
 		field<kd_tree::v1::reflections::ResKdTreeData*, "kdTree">
-	>;
+	>> {};
 
-	using PathsData = structure<impl::PathsData, "PathsData", void,
+	struct PathsData : simplerfl::nominal<structure<impl::PathsData, "PathsData", void,
 		field<unsigned int, "magic">,
 		field<unsigned int, "version">,
 		field<unsigned int, "pathCount">,
 		field<dynamic_carray<PathData, field_resolver<unsigned int, "pathCount">>*, "paths">
-	>;
+	>> {};
 }
 
 namespace simplerfl {

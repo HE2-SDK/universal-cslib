@@ -9,24 +9,24 @@ namespace ucsl::resources::kd_tree::v1::reflections {
 
 	namespace impl = ucsl::resources::kd_tree::v1;
 
-	using ResKdTreeNodeType = enumeration<impl::ResKdTreeNodeType, "ResKdTreeNodeType",
+	struct ResKdTreeNodeType : simplerfl::nominal<enumeration<impl::ResKdTreeNodeType, "ResKdTreeNodeType",
 		option<"SPLIT_X">,
 		option<"SPLIT_Y">,
 		option<"SPLIT_Z">,
 		option<"LEAF">
-	>;
+	>> {};
 
-	using ResKdTreeNodeData = structure<impl::ResKdTreeNodeData, "ResKdTreeNodeData", void,
+	struct ResKdTreeNodeData : simplerfl::nominal<structure<impl::ResKdTreeNodeData, "ResKdTreeNodeData", void,
 		field<unsigned int, "deadZoneStartCoordOrLeafIndexAndNodeType">,
 		field<float, "deadZoneEndCoord">
-	>;
+	>> {};
 
-	using ResKdTreeLeafNodeData = structure<impl::ResKdTreeLeafNodeData, "ResKdTreeLeafNodeData", void,
+	struct ResKdTreeLeafNodeData : simplerfl::nominal<structure<impl::ResKdTreeLeafNodeData, "ResKdTreeLeafNodeData", void,
 		field<unsigned int, "objectCount">,
 		field<unsigned int, "objectsOffset">
-	>;
+	>> {};
 
-	using ResKdTreeData = structure<impl::ResKdTreeData, "ResKdTreeData", void,
+	struct ResKdTreeData : simplerfl::nominal<structure<impl::ResKdTreeData, "ResKdTreeData", void,
 		field<int, "depth">,
 		field<int, "nodeCount">,
 		field<dynamic_carray<ResKdTreeNodeData, field_resolver<int, "nodeCount">>*, "nodes">,
@@ -34,7 +34,7 @@ namespace ucsl::resources::kd_tree::v1::reflections {
 		field<dynamic_carray<ResKdTreeLeafNodeData, field_resolver<int, "leafCount">>*, "leaves">,
 		field<int, "objectCount">,
 		field<dynamic_carray<unsigned int, field_resolver<int, "objectCount">>*, "objects">
-	>;
+	>> {};
 }
 
 namespace simplerfl {

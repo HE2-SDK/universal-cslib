@@ -11,46 +11,46 @@ namespace ucsl::resources::fxcol::v1::reflections {
 
     namespace impl = ucsl::resources::fxcol::v1;
 
-    using Shape = enumeration<impl::ShapeData::Shape, "Shape", unsigned char,
+    struct Shape : simplerfl::nominal<enumeration<impl::ShapeData::Shape, "Shape", unsigned char,
         option<"SPHERE">,
         option<"CYLINDER">,
         option<"ANISOTROPIC_OBB">,
         option<"ISOTROPIC_OBB">
-    >;
+    >> {};
 
-    using Type = enumeration<impl::ShapeData::Type, "Type", unsigned char,
+    struct Type : simplerfl::nominal<enumeration<impl::ShapeData::Type, "Type", unsigned char,
         option<"SCENE_PARAMETER_INDEX">,
         option<"LIGHT_PARAMETER_INDEX">,
         option<"CAMERA">,
         option<"HEAT_HAZE">
-    >;
+    >> {};
 
-    using SphereExtents = structure<impl::ShapeData::SphereExtents, "SphereExtents", void,
+    struct SphereExtents : simplerfl::nominal<structure<impl::ShapeData::SphereExtents, "SphereExtents", void,
         field<float, "radius">,
         field<float, "borderThickness">
-    >;
+    >> {};
 
-    using CylinderExtents = structure<impl::ShapeData::CylinderExtents, "CylinderExtents", void,
+    struct CylinderExtents : simplerfl::nominal<structure<impl::ShapeData::CylinderExtents, "CylinderExtents", void,
         field<float, "radius">,
         field<float, "halfHeight">,
         field<float, "borderThickness">
-    >;
+    >> {};
 
-    using AnisotropicObbExtents = structure<impl::ShapeData::AnisotropicObbExtents, "AnisotropicObbExtents", void,
+    struct AnisotropicObbExtents : simplerfl::nominal<structure<impl::ShapeData::AnisotropicObbExtents, "AnisotropicObbExtents", void,
         field<float, "depth">,
         field<float, "width">,
         field<float, "height">,
         field<float, "maybeWidthAndHeightBorderThickness">,
         field<float, "positiveDepthBorderThickness">,
         field<float, "negativeDepthBorderThickness">
-    >;
+    >> {};
 
-    using IsotropicObbExtents = structure<impl::ShapeData::IsotropicObbExtents, "IsotropicObbExtents", void,
+    struct IsotropicObbExtents : simplerfl::nominal<structure<impl::ShapeData::IsotropicObbExtents, "IsotropicObbExtents", void,
         field<float, "depth">,
         field<float, "width">,
         field<float, "height">,
         field<float, "borderThickness">
-    >;
+    >> {};
     
     inline size_t get_shape_idx(const impl::ShapeData::Shape& shape) {
         switch (shape) {
@@ -62,28 +62,28 @@ namespace ucsl::resources::fxcol::v1::reflections {
         }
     }
 
-    using Extents = unionof<impl::ShapeData::Extents, "Extents", selector_resolver<size_t, field_resolver<impl::ShapeData::Shape, "shape">>::impl<get_shape_idx>,
+    struct Extents : simplerfl::nominal<unionof<impl::ShapeData::Extents, "Extents", selector_resolver<size_t, field_resolver<impl::ShapeData::Shape, "shape">>::impl<get_shape_idx>,
         field<SphereExtents, "sphere">,
         field<CylinderExtents, "cylinder">,
         field<AnisotropicObbExtents, "anisotropicObb">,
         field<IsotropicObbExtents, "isotropicObb">
-    >;
+    >> {};
 
-    using SceneParameterIndexParameters = structure<impl::ShapeData::SceneParameterIndexParameters, "SceneParameterIndexParameters", void,
+    struct SceneParameterIndexParameters : simplerfl::nominal<structure<impl::ShapeData::SceneParameterIndexParameters, "SceneParameterIndexParameters", void,
         field<unsigned int, "sceneParameterIndex">,
         field<float, "interpolationTime">
-    >;
+    >> {};
 
-    using LightParameterIndexParameters = structure<impl::ShapeData::LightParameterIndexParameters, "LightParameterIndexParameters", void,
+    struct LightParameterIndexParameters : simplerfl::nominal<structure<impl::ShapeData::LightParameterIndexParameters, "LightParameterIndexParameters", void,
         field<unsigned int, "lightParameterIndex">
-    >;
+    >> {};
 
-    using HeatHazeParameters = structure<impl::ShapeData::HeatHazeParameters, "HeatHazeParameters", void,
+    struct HeatHazeParameters : simplerfl::nominal<structure<impl::ShapeData::HeatHazeParameters, "HeatHazeParameters", void,
         field<float, "heatHazeMaxHeight">,
         field<float, "interpolationTime">
-    >;
+    >> {};
 
-    using CameraParameters = structure<impl::ShapeData::CameraParameters, "CameraParameters", void,
+    struct CameraParameters : simplerfl::nominal<structure<impl::ShapeData::CameraParameters, "CameraParameters", void,
         field<unsigned int, "unk1">,
         field<unsigned int, "unk2">,
         field<float, "bloomScale">,
@@ -92,7 +92,7 @@ namespace ucsl::resources::fxcol::v1::reflections {
         field<float, "luminance">,
         field<float, "autoExposureAdaptedRatio">,
         field<float, "interpolationTime">
-    >;
+    >> {};
 
     inline size_t get_shape_type_idx(const impl::ShapeData::Type& type) {
         switch (type) {
@@ -104,14 +104,14 @@ namespace ucsl::resources::fxcol::v1::reflections {
         }
     }
 
-    using Parameters = unionof<impl::ShapeData::Parameters, "Parameters", selector_resolver<size_t, field_resolver<impl::ShapeData::Type, "type">>::impl<get_shape_type_idx>,
+    struct Parameters : simplerfl::nominal<unionof<impl::ShapeData::Parameters, "Parameters", selector_resolver<size_t, field_resolver<impl::ShapeData::Type, "type">>::impl<get_shape_type_idx>,
         field<SceneParameterIndexParameters, "sceneParameterIndex">,
         field<LightParameterIndexParameters, "lightParameterIndex">,
         field<HeatHazeParameters, "heatHaze">,
         field<CameraParameters, "camera">
-    >;
+    >> {};
 
-    using ShapeData = structure<impl::ShapeData, "ShapeData", void,
+    struct ShapeData : simplerfl::nominal<structure<impl::ShapeData, "ShapeData", void,
         field<const char*, "name">,
         field<Shape, "shape">,
         field<Type, "type">,
@@ -122,28 +122,28 @@ namespace ucsl::resources::fxcol::v1::reflections {
         field<const char*, "unk2">,
         field<math::Position, "position">,
         field<math::Rotation, "rotation">
-    >;
+    >> {};
 
-    using KdTreeNodeType = enumeration<impl::KdTreeNodeType, "KdTreeNodeType", unsigned char,
+    struct KdTreeNodeType : simplerfl::nominal<enumeration<impl::KdTreeNodeType, "KdTreeNodeType", unsigned char,
         option<"SPLIT_X">,
         option<"SPLIT_Y">,
         option<"SPLIT_Z">,
         option<"LEAF">
-    >;
+    >> {};
 
-    using KdTreeNodeData = structure<impl::KdTreeNodeData, "KdTreeNodeData", void,
+    struct KdTreeNodeData : simplerfl::nominal<structure<impl::KdTreeNodeData, "KdTreeNodeData", void,
         field<int, "deadZoneStartCoordOrLeafIndexAndNodeType">,
         field<float, "deadZoneEndCoord">
-    >;
+    >> {};
 
-    using KdTreeLeafData = structure<impl::KdTreeLeafData, "KdTreeLeafData", void,
+    struct KdTreeLeafData : simplerfl::nominal<structure<impl::KdTreeLeafData, "KdTreeLeafData", void,
         field<unsigned int, "shapeCount">,
         field<int, "shapeOffset">,
         field<math::Position, "aabbMin">,
         field<math::Position, "aabbMax">
-    >;
+    >> {};
 
-    using FxColData = structure<impl::FxColData, "FxColData", void,
+    struct FxColData : simplerfl::nominal<structure<impl::FxColData, "FxColData", void,
         field<constant<unsigned int, 0x4658434F>, "magic">,
         field<constant<unsigned int, 1>, "version">,
         field<unsigned int, "shapeCount">,
@@ -152,7 +152,7 @@ namespace ucsl::resources::fxcol::v1::reflections {
         field<dynamic_carray<KdTreeLeafData, field_resolver<unsigned int, "kdTreeLeafCount">>*, "kdTreeLeaves">,
         field<unsigned int, "kdTreeNodeCount">,
         field<dynamic_carray<KdTreeNodeData, field_resolver<unsigned int, "kdTreeNodeCount">>*, "kdTreeNodes">
-    >;
+    >> {};
 }
 
 namespace simplerfl {

@@ -10,18 +10,18 @@ namespace ucsl::resources::map::v1::reflections {
 
 	namespace impl = ucsl::resources::map::v1;
 
-	using SectorData = structure<impl::SectorData, "SectorData", void,
+	struct SectorData : simplerfl::nominal<structure<impl::SectorData, "SectorData", void,
 		field<const char*, "name">,
 		field<unsigned int, "id">,
 		field<unsigned int, "unk1">,
 		field<ucsl::math::Position, "position">
-	>;
+	>> {};
 
-	using MapData = structure<impl::MapData, "MapData", void,
+	struct MapData : simplerfl::nominal<structure<impl::MapData, "MapData", void,
 		field<dynamic_carray<SectorData, field_resolver<unsigned int, "sectorCount">>*, "sectors">,
 		field<unsigned int, "sectorCount">,
 		field<unsigned int, "unk1">
-	>;
+	>> {};
 }
 
 namespace simplerfl {

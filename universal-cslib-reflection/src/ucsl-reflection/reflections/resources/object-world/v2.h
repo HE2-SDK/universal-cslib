@@ -12,17 +12,17 @@ namespace ucsl::resources::object_world::v2::reflections {
 
     namespace impl = ucsl::resources::object_world::v2;
 
-    using ObjectTransformData = structure<impl::ObjectTransformData, "ObjectTransformData", void,
+    struct ObjectTransformData : simplerfl::nominal<structure<impl::ObjectTransformData, "ObjectTransformData", void,
         field<math::Position, "position">,
         field<math::Position, "rotation">
-    >;
+    >> {};
 
-    using ComponentData = structure<impl::ComponentData, "ComponentData", void,
+    struct ComponentData : simplerfl::nominal<structure<impl::ComponentData, "ComponentData", void,
         field<erased<unsigned long long>, "unk1">,
         field<const char*, "type">,
         field<unsigned long long, "size">,
         field<component_data_rflclass<field_resolver<std::string, "type">>*, "data" >
-    >;
+    >> {};
 
     template<typename AllocatorSystem>
     using ObjectData = structure<impl::ObjectData<AllocatorSystem>, "ObjectData", void,

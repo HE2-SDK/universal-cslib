@@ -9,18 +9,18 @@ namespace ucsl::resources::master_level::v0::reflections {
 
 	namespace impl = ucsl::resources::master_level::v0;
 
-	using DependencyData = structure<impl::DependencyData, "DependencyData", void,
+	struct DependencyData : simplerfl::nominal<structure<impl::DependencyData, "DependencyData", void,
 		field<const char*, "name">,
 		field<unsigned long long, "unk1">
-	>;
+	>> {};
 
-	using ResourceData = structure<impl::ResourceData, "ResourceData", void,
+	struct ResourceData : simplerfl::nominal<structure<impl::ResourceData, "ResourceData", void,
 		field<const char*, "path">,
 		field<const char*, "resourceType">,
 		field<unsigned long long, "unk1">
-	>;
+	>> {};
 
-	using LevelData = structure<impl::LevelData, "LevelData", void,
+	struct LevelData : simplerfl::nominal<structure<impl::LevelData, "LevelData", void,
 		field<const char*, "name">,
 		field<unsigned int, "resourceCount">,
 		field<unsigned int, "dependencyCount">,
@@ -28,14 +28,14 @@ namespace ucsl::resources::master_level::v0::reflections {
 		field<dynamic_carray<DependencyData*, field_resolver<unsigned int, "dependencyCount">>*, "dependencies">,
 		field<bool, "isPublic">,
 		field<bool, "hasFiles">
-	>;
+	>> {};
 
-	using MasterLevelData = structure<impl::MasterLevelData, "MasterLevelData", void,
+	struct MasterLevelData : simplerfl::nominal<structure<impl::MasterLevelData, "MasterLevelData", void,
 		field<unsigned int, "magic">,
 		field<unsigned int, "version">,
 		field<unsigned int, "levelCount">,
 		field<dynamic_carray<LevelData*, field_resolver<unsigned int, "levelCount">>*, "levels">
-	>;
+	>> {};
 };
 
 namespace simplerfl {

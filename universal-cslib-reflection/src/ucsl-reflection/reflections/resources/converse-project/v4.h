@@ -12,42 +12,42 @@ namespace ucsl::resources::converse_project::v4::reflections {
 
     namespace impl = ::ucsl::resources::converse_project::v4;
 
-    using Color8 = structure<impl::Color8, "Color8", void,
+    struct Color8 : simplerfl::nominal<structure<impl::Color8, "Color8", void,
         field<unsigned char, "r">,
         field<unsigned char, "g">,
         field<unsigned char, "b">,
         field<unsigned char, "a">,
-    >;
+    >> {};
 
-    using Language = structure<impl::Language, "Language", void,
+    struct Language : simplerfl::nominal<structure<impl::Language, "Language", void,
         field<const char*, "name">,
         field<const char*, "shortName">,
         field<long long, "id">,
         field<long long, "unk0">
-    >;
+    >> {};
 
-    using LanguageInfo = structure<impl::LanguageInfo, "LanguageInfo", void,
+    struct LanguageInfo : simplerfl::nominal<structure<impl::LanguageInfo, "LanguageInfo", void,
         field<int, "languageCount">,
         field<dynamic_carray<Language*, field_resolver<"languageCount">>*, "languages">
-    >;
+    >> {};
 
-    using Color = structure<impl::Color, "Color", void,
+    struct Color : simplerfl::nominal<structure<impl::Color, "Color", void,
         field<const char*, "name">,
         field<Color8, "color">,
         field<long long, "unk0">
-    >;
+    >> {};
 
-    using ColorInfo = structure<impl::ColorInfo, "ColorInfo", void,
+    struct ColorInfo : simplerfl::nominal<structure<impl::ColorInfo, "ColorInfo", void,
         field<unsigned int, "colorCount">,
         field<dynamic_carray<Color*, field_resolver<"colorCount">>*, "colors">
-    >;
+    >> {};
 
-    using ProjectSettings = structure<impl::ProjectSettings, "ProjectSettings", void,
+    struct ProjectSettings : simplerfl::nominal<structure<impl::ProjectSettings, "ProjectSettings", void,
         field<ColorInfo*, "colorInfo">,
         field<LanguageInfo*, "langInfo">
-    >;
+    >> {};
 
-    using Layout = structure<impl::Layout, "Layout", void,
+    struct Layout : simplerfl::nominal<structure<impl::Layout, "Layout", void,
         field<const char*, "idName">,
         field<int*, "unk0">,
         field<float*, "unk1">,
@@ -59,9 +59,9 @@ namespace ucsl::resources::converse_project::v4::reflections {
         field<int*, "unk7">,
         field<int*, "unk8">,
         field<int*, "unk9">
-    >;
+    >> {};
 
-    using Font = structure<impl::Font, "Font", void,
+    struct Font : simplerfl::nominal<structure<impl::Font, "Font", void,
         field<const char*, "idName">,
         field<const char*, "fontName">,
         field<float*, "unk0">,
@@ -76,7 +76,7 @@ namespace ucsl::resources::converse_project::v4::reflections {
         field<int*, "unk9">,
         field<int*, "unk10">,
         field<int*, "unk11">
-    >;
+    >> {};
 
     template<typename T>
     using LanguageItem = structure<impl::LanguageItem<T>, "LanguageItem", void,
@@ -85,17 +85,17 @@ namespace ucsl::resources::converse_project::v4::reflections {
         field<dynamic_carray<T*, field_resolver<unsigned int, "itemCount">>*, "items">
     >;
 
-    using LanguageSettings = structure<impl::LanguageSettings, "LanguageSettings", void,
+    struct LanguageSettings : simplerfl::nominal<structure<impl::LanguageSettings, "LanguageSettings", void,
         field<unsigned int, "count">,
         field<dynamic_carray<LanguageItem<Font>*, field_resolver<unsigned int, "count">>*, "fonts">,
         field<dynamic_carray<LanguageItem<Layout>*, field_resolver<unsigned int, "count">>*, "layouts">
-    >;
+    >> {};
 
-    using CnvrsProjData = structure<impl::CnvrsProjData, "CnvrsProjData", void,
+    struct CnvrsProjData : simplerfl::nominal<structure<impl::CnvrsProjData, "CnvrsProjData", void,
         field<unsigned int, "version">,
         field<ProjectSettings*, "projSettings">,
         field<LanguageSettings*, "langSettings">
-    >;
+    >> {};
 }
 
 namespace simplerfl {

@@ -10,10 +10,10 @@ namespace ucsl::resources::sobj::v1::reflections {
 
 	namespace impl = ucsl::resources::sobj::v1;
 
-	using ObjectTransformData = structure<impl::ObjectTransformData, "ObjectTransformData", void,
+	struct ObjectTransformData : simplerfl::nominal<structure<impl::ObjectTransformData, "ObjectTransformData", void,
 		field<math::Position, "position">,
 		field<math::Position, "rotation">
-	>;
+	>> {};
 
 	struct get_object_type {
 		inline std::string operator()(const auto& parent, const auto& root) {
@@ -58,11 +58,11 @@ namespace ucsl::resources::sobj::v1::reflections {
 		field<aligned<1, spawner_data_rflclass<custom_resolver<std::string, get_object_type>>>, "spawnerData">
 	>;
 
-	using ObjectTypeData = structure<impl::ObjectTypeData, "ObjectTypeData", void,
+	struct ObjectTypeData : simplerfl::nominal<structure<impl::ObjectTypeData, "ObjectTypeData", void,
 		field<const char*, "name">,
 		field<unsigned int, "objectIndexCount">,
 		field<dynamic_carray<unsigned short, field_resolver<unsigned int, "objectIndexCount">>*, "objectIndices">
-	>;
+	>> {};
 
 	template<typename AllocatorSystem>
 	using SetObjectData = structure<impl::SetObjectData<AllocatorSystem>, "SetObjectData", void,

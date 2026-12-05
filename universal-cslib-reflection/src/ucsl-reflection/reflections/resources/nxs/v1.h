@@ -10,12 +10,12 @@ namespace ucsl::resources::nxs::v1::reflections {
 
 	namespace impl = ucsl::resources::nxs::v1;
 
-	using MaterialData = structure<impl::MaterialData, "MaterialData", void,
+	struct MaterialData : simplerfl::nominal<structure<impl::MaterialData, "MaterialData", void,
 		field<unsigned int, "unk1">,
 		field<unsigned int, "flags">
-	>;
+	>> {};
 
-	using NXSData = structure<impl::NXSData, "NXSData", void,
+	struct NXSData : simplerfl::nominal<structure<impl::NXSData, "NXSData", void,
 		field<unsigned int, "magic">,
 		field<unsigned int, "version">,
 		field<unsigned int, "mesh1VertexCount">,
@@ -28,7 +28,7 @@ namespace ucsl::resources::nxs::v1::reflections {
 		field<dynamic_carray<uint8_t, field_resolver<size_t, "mesh1Size">>*, "mesh1">,
 		field<dynamic_carray<uint8_t, field_resolver<size_t, "mesh2Size">>*, "mesh2">,
 		field<dynamic_carray<uint8_t, field_resolver<size_t, "mesh3Size">>*, "mesh3">
-	>;
+	>> {};
 }
 
 namespace simplerfl {

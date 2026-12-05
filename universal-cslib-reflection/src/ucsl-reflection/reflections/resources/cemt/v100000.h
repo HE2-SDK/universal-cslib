@@ -10,46 +10,46 @@ namespace ucsl::resources::cemt::v100000::reflections {
 
 	namespace impl = ::ucsl::resources::cemt::v100000;
 
-	using JitteredValue = structure<impl::JitteredValue, "JitteredValue", void,
+	struct JitteredValue : simplerfl::nominal<structure<impl::JitteredValue, "JitteredValue", void,
 		field<float, "value">,
 		field<float, "jitter">
-	>;
+	>> {};
 
-	using JitteredVector3 = structure<impl::JitteredVector3, "JitteredVector3", void,
+	struct JitteredVector3 : simplerfl::nominal<structure<impl::JitteredVector3, "JitteredVector3", void,
 		field<JitteredValue, "x">,
 		field<JitteredValue, "y">,
 		field<JitteredValue, "z">
-	>;
+	>> {};
 
-	using AnimationKeyframeParamInterpolationType = enumeration<impl::AnimationKeyframeParam::InterpolationType, "AnimationKeyframeParam::InterpolationType", unsigned short,
+	struct AnimationKeyframeParamInterpolationType : simplerfl::nominal<enumeration<impl::AnimationKeyframeParam::InterpolationType, "AnimationKeyframeParam::InterpolationType", unsigned short,
 		option<"CONSTANT">,
 		option<"LINEAR">,
 		option<"HERMITE">
-	>;
+	>> {};
 
-	using AnimationKeyframeParam = structure<impl::AnimationKeyframeParam, "AnimationKeyframeParam", void,
+	struct AnimationKeyframeParam : simplerfl::nominal<structure<impl::AnimationKeyframeParam, "AnimationKeyframeParam", void,
 		field<unsigned short, "frame">,
 		field<AnimationKeyframeParamInterpolationType, "interpolationType">,
 		field<float, "derivativeIn">,
 		field<float, "derivativeOut">,
 		field<JitteredValue, "value">
-	>;
+	>> {};
 
-	using AnimationTrackParam = structure<impl::AnimationTrackParam, "AnimationTrackParam", void,
+	struct AnimationTrackParam : simplerfl::nominal<structure<impl::AnimationTrackParam, "AnimationTrackParam", void,
 		field<unsigned char, "index">,
 		field<bitfield<unsigned char,
 			component<bool, "disableRandomness", 0, 1>
 		>, "randomnessFlag">,
 		field<short, "keyframeCount">,
 		field<dynamic_carray<AnimationKeyframeParam, field_resolver<short, "keyframeCount">>, "keyframes">
-	>;
+	>> {};
 
-	using AnimationParamLoopType = enumeration<impl::AnimationParam::LoopType, "AnimationParam::LoopType", unsigned char,
+	struct AnimationParamLoopType : simplerfl::nominal<enumeration<impl::AnimationParam::LoopType, "AnimationParam::LoopType", unsigned char,
 		option<"NORMAL">,
 		option<"BOUNCE">
-	>;
+	>> {};
 
-	using AnimationParam = structure<impl::AnimationParam, "AnimationParam", void,
+	struct AnimationParam : simplerfl::nominal<structure<impl::AnimationParam, "AnimationParam", void,
 		field<bool, "useGlobalTime">,
 		field<char, "unk1">,
 		field<AnimationParamLoopType, "loopType">,
@@ -58,15 +58,15 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<short, "totalFrameCount">,
 		field<unsigned short, "trackCount">,
 		field<AnimationTrackParam*[4], "tracks">
-	>;
+	>> {};
 
-	using ChildEffectFlag = enumeration<impl::ChildEffect::Flag, "ChildEffect::Flag", unsigned char,
+	struct ChildEffectFlag : simplerfl::nominal<enumeration<impl::ChildEffect::Flag, "ChildEffect::Flag", unsigned char,
 		option<"ENABLE_USING_ANIMATION">,
 		option<"UNK1">,
 		option<"INHERIT_ROTATION">
-	>;
+	>> {};
 
-	using ChildEffect = structure<impl::ChildEffect, "ChildEffect", void,
+	struct ChildEffect : simplerfl::nominal<structure<impl::ChildEffect, "ChildEffect", void,
 		field<bitfield<unsigned char,
 			component<bool, "enableUsingAnimation", 0, 1>,
 			component<bool, "unk1", 1, 1>,
@@ -82,9 +82,9 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<AnimationParam*, "enableAnimation">,
 		field<strbuf<128>, "name">,
 		field<uint64_t, "param">
-	>;
+	>> {};
 
-	using FieldParamType = enumeration<impl::FieldParam::Type, "FieldParam::Type", unsigned char,
+	struct FieldParamType : simplerfl::nominal<enumeration<impl::FieldParam::Type, "FieldParam::Type", unsigned char,
 		option<"GRAVITY">,
 		option<"SPEED">,
 		option<"MAGNET">,
@@ -96,60 +96,60 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		option<"TAIL">,
 		option<"FLUCTUATION">,
 		option<"UNK0">
-	>;
+	>> {};
 
-	using FieldParamOrigin = enumeration<impl::FieldParam::Origin, "FieldParam::Origin", unsigned char,
+	struct FieldParamOrigin : simplerfl::nominal<enumeration<impl::FieldParam::Origin, "FieldParam::Origin", unsigned char,
 		option<"WORLD">,
 		option<"EMISSION">,
 		option<"INHERIT">,
 		option<"UNK0">
-	>;
+	>> {};
 
-	using FieldParamGravitySettings = structure<impl::FieldParam::GravitySettings, "FieldParam::GravitySettings", void,
+	struct FieldParamGravitySettings : simplerfl::nominal<structure<impl::FieldParam::GravitySettings, "FieldParam::GravitySettings", void,
 		field<float, "scale">,
 		field<math::Position, "rotation">,
 		field<bool, "usesDirection">
-	>;
+	>> {};
 
-	using FieldParamSpeedSettings = structure<impl::FieldParam::SpeedSettings, "FieldParam::SpeedSettings", void,
+	struct FieldParamSpeedSettings : simplerfl::nominal<structure<impl::FieldParam::SpeedSettings, "FieldParam::SpeedSettings", void,
 		field<float, "scale">
-	>;
+	>> {};
 
-	using FieldParamMagnetSettings = structure<impl::FieldParam::MagnetSettings, "FieldParam::MagnetSettings", void,
+	struct FieldParamMagnetSettings : simplerfl::nominal<structure<impl::FieldParam::MagnetSettings, "FieldParam::MagnetSettings", void,
 		field<math::Position, "magnetPoint">,
 		field<float, "scale">
-	>;
+	>> {};
 
-	using FieldParamNewtonSettings = structure<impl::FieldParam::NewtonSettings, "FieldParam::NewtonSettings", void,
+	struct FieldParamNewtonSettings : simplerfl::nominal<structure<impl::FieldParam::NewtonSettings, "FieldParam::NewtonSettings", void,
 		field<math::Position, "targetPoint">,
 		field<float, "force">,
 		field<float, "falloffRadius">
-	>;
+	>> {};
 
-	using FieldParamVortexSettings = structure<impl::FieldParam::VortexSettings, "FieldParam::VortexSettings", void,
+	struct FieldParamVortexSettings : simplerfl::nominal<structure<impl::FieldParam::VortexSettings, "FieldParam::VortexSettings", void,
 		field<float, "max">,
 		field<float, "min">,
 		field<float, "radius">,
 		field<math::Position, "rotation">,
 		field<bool, "usesDirection">
-	>;
+	>> {};
 
-	using FieldParamSpinSettings = structure<impl::FieldParam::SpinSettings, "FieldParam::SpinSettings", void,
+	struct FieldParamSpinSettings : simplerfl::nominal<structure<impl::FieldParam::SpinSettings, "FieldParam::SpinSettings", void,
 		field<float, "scale">,
 		field<math::Position, "rotation">,
 		field<bool, "usesDirection">
-	>;
+	>> {};
 
-	using FieldParamSpin2Settings = structure<impl::FieldParam::Spin2Settings, "FieldParam::Spin2Settings", void,
+	struct FieldParamSpin2Settings : simplerfl::nominal<structure<impl::FieldParam::Spin2Settings, "FieldParam::Spin2Settings", void,
 		field<float, "baseStrength">,
 		field<float, "spinStrength">,
 		field<float, "rotationAngle">,
 		field<float, "axisFalloff">,
 		field<math::Position, "axisVector">,
 		field<bool, "useEulerRotation">
-	>;
+	>> {};
 
-	using FieldParamRandomSettings = structure<impl::FieldParam::RandomSettings, "FieldParam::RandomSettings", void,
+	struct FieldParamRandomSettings : simplerfl::nominal<structure<impl::FieldParam::RandomSettings, "FieldParam::RandomSettings", void,
 		field<float, "scale">,
 		field<float, "spreadScale">,
 		field<short, "updateInterval">,
@@ -161,29 +161,29 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		>, "flags">,
 		field<bool, "normalizedSpreadVector">,
 		field<bool, "randomPerAxis">
-	>;
+	>> {};
 
-	using FieldParamTailSettings = structure<impl::FieldParam::TailSettings, "FieldParam::TailSettings", void,
+	struct FieldParamTailSettings : simplerfl::nominal<structure<impl::FieldParam::TailSettings, "FieldParam::TailSettings", void,
 		field<float, "multiplier">
-	>;
+	>> {};
 
-	using WaveformType = enumeration<impl::FieldParam::FluctuationSettings::WaveformType, "FieldParam::FluctuationSettings::WaveformType", unsigned char,
+	struct WaveformType : simplerfl::nominal<enumeration<impl::FieldParam::FluctuationSettings::WaveformType, "FieldParam::FluctuationSettings::WaveformType", unsigned char,
 		option<"TRIANGLE">,
 		option<"INVERSE_TRIANGLE">,
 		option<"SAW">,
 		option<"STEP">,
 		option<"SINE">
-	>;
+	>> {};
 
-	using FieldParamFluctuationSettings = structure<impl::FieldParam::FluctuationSettings, "FieldParam::FluctuationSettings", void,
+	struct FieldParamFluctuationSettings : simplerfl::nominal<structure<impl::FieldParam::FluctuationSettings, "FieldParam::FluctuationSettings", void,
 		field<WaveformType, "waveformType">,
 		field<bool, "unk2">,
 		field<float, "baseOffset">,
 		field<JitteredValue, "unk0">,
 		field<JitteredValue, "unk1">
-	>;
+	>> {};
 
-	using FieldParamUnkSettings = structure<impl::FieldParam::UnkSettings, "FieldParam::UnkSettings", void,
+	struct FieldParamUnkSettings : simplerfl::nominal<structure<impl::FieldParam::UnkSettings, "FieldParam::UnkSettings", void,
 		field<float, "unk1">,
 		field<float, "unk2">,
 		field<bitfield<unsigned char,
@@ -191,7 +191,7 @@ namespace ucsl::resources::cemt::v100000::reflections {
 			component<bool, "y", 1, 1>,
 			component<bool, "z", 2, 1>
 		>, "axes">
-	>;
+	>> {};
 
 	inline size_t get_field_param_settings_idx(const impl::FieldParam::Type& type) {
 		switch (type) {
@@ -210,7 +210,7 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		};
 	}
 
-	using FieldParamSettings = unionof<impl::FieldParam::Settings, "FieldParam::Settings", selector_resolver<size_t, field_resolver<impl::FieldParam::Type, "type">>::impl<get_field_param_settings_idx>,
+	struct FieldParamSettings : simplerfl::nominal<unionof<impl::FieldParam::Settings, "FieldParam::Settings", selector_resolver<size_t, field_resolver<impl::FieldParam::Type, "type">>::impl<get_field_param_settings_idx>,
 		field<FieldParamGravitySettings, "gravity">,
 		field<FieldParamSpeedSettings, "speed">,
 		field<FieldParamMagnetSettings, "magnet">,
@@ -223,41 +223,41 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<FieldParamFluctuationSettings, "fluctuation">,
 		field<FieldParamUnkSettings, "unk">,
 		field<unsigned int[8], "maxSize">
-	>;
+	>> {};
 
-	using FieldParam = structure<impl::FieldParam, "FieldParam", void,
+	struct FieldParam : simplerfl::nominal<structure<impl::FieldParam, "FieldParam", void,
 		field<bool, "enabled">,
 		field<FieldParamType, "type">,
 		field<FieldParamOrigin, "origin">,
 		field<char, "option2">,
 		field<FieldParamSettings, "settings">
-	>;
+	>> {};
 
-	using TextureParamDirectionFlag = enumeration<impl::TextureParam::DirectionFlag, "TextureParam::DirectionFlag", unsigned char,
+	struct TextureParamDirectionFlag : simplerfl::nominal<enumeration<impl::TextureParam::DirectionFlag, "TextureParam::DirectionFlag", unsigned char,
 		option<"INVERT_X">,
 		option<"INVERT_Y">
-	>;
+	>> {};
 
-	using TextureParamDirectionRandomizationFlag = enumeration<impl::TextureParam::DirectionRandomizationFlag, "TextureParam::DirectionRandomizationFlag", unsigned char,
+	struct TextureParamDirectionRandomizationFlag : simplerfl::nominal<enumeration<impl::TextureParam::DirectionRandomizationFlag, "TextureParam::DirectionRandomizationFlag", unsigned char,
 		option<"RANDOMIZE_X">,
 		option<"RANDOMIZE_Y">
-	>;
+	>> {};
 
-	using TextureParamScrollColorParam = structure<impl::TextureParam::ScrollColorParam, "TextureParam::ScrollColorParam", void,
+	struct TextureParamScrollColorParam : simplerfl::nominal<structure<impl::TextureParam::ScrollColorParam, "TextureParam::ScrollColorParam", void,
 		field<math::Vector2, "scrollColor">,
 		field<math::Vector2, "scrollStartJitter">
-	>;
+	>> {};
 
-	using TextureParamUVAnimationParam = structure<impl::TextureParam::UVAnimationParam, "TextureParam::UVAnimationParam", void,
+	struct TextureParamUVAnimationParam : simplerfl::nominal<structure<impl::TextureParam::UVAnimationParam, "TextureParam::UVAnimationParam", void,
 		field<math::Vector2, "scale">,
 		field<float, "rotation">,
 		field<math::Vector2, "translation">,
 		field<AnimationParam*, "tilingAnimation">,
 		field<AnimationParam*, "rotationAnimation">,
 		field<AnimationParam*, "translationAnimation">
-	>;
+	>> {};
 
-	using TextureParamPatternAnimationParamType = enumeration<impl::TextureParam::PatternAnimationParam::Type, "TextureParam::PatternAnimationParam::Type", unsigned char,
+	struct TextureParamPatternAnimationParamType : simplerfl::nominal<enumeration<impl::TextureParam::PatternAnimationParam::Type, "TextureParam::PatternAnimationParam::Type", unsigned char,
 		option<"UNK0">,
 		option<"UNK1">,
 		option<"UNK2">,
@@ -269,9 +269,9 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		option<"UNK8">,
 		option<"UNK9">,
 		option<"UNK10">
-	>;
+	>> {};
 
-	using TextureParamPatternAnimationParam = structure<impl::TextureParam::PatternAnimationParam, "TextureParam::PatternAnimationParam", void,
+	struct TextureParamPatternAnimationParam : simplerfl::nominal<structure<impl::TextureParam::PatternAnimationParam, "TextureParam::PatternAnimationParam", void,
 		field<unsigned char, "startingFrame">,
 		field<unsigned char, "stepCountX">,
 		field<unsigned char, "stepCountY">,
@@ -292,9 +292,9 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		>, "scrollDirectionRandomizationFlags">,
 		field<unsigned char, "unk9">,
 		field<AnimationParam*, "patternAnimation">
-	>;
+	>> {};
 
-	using TextureParam = structure<impl::TextureParam, "TextureParam", void,
+	struct TextureParam : simplerfl::nominal<structure<impl::TextureParam, "TextureParam", void,
 		field<strbuf<128>, "name">,
 		field<bitfield<unsigned int,
 			component<bool, "textureType0", 0, 1>,
@@ -331,9 +331,9 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<TextureParamUVAnimationParam[2], "uvAnimationParams">,
 		field<math::Vector2, "uvScale">,
 		field<int64_t, "unk22">
-	>;
+	>> {};
 
-	using ColorRandomSet = structure<impl::ColorRandomSet, "ColorRandomSet", void,
+	struct ColorRandomSet : simplerfl::nominal<structure<impl::ColorRandomSet, "ColorRandomSet", void,
 		field<JitteredValue[3][32], "color1">,
 		field<JitteredValue[3][32], "color2">,
 		field<JitteredValue[32], "luminance1">,
@@ -346,9 +346,9 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<unsigned char, "luminance2Count">,
 		field<unsigned char, "alpha1Count">,
 		field<unsigned char, "alpha2Count">
-	>;
+	>> {};
 
-	using ColorParam = structure<impl::ColorParam, "ColorParam", void,
+	struct ColorParam : simplerfl::nominal<structure<impl::ColorParam, "ColorParam", void,
 		field<JitteredValue[3], "color1">,
 		field<JitteredValue, "alpha1">,
 		field<JitteredValue[3], "color2">,
@@ -364,39 +364,39 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<ColorRandomSet, "colorRandomSet">,
 		field<float, "unk7">,
 		field<AnimationParam*, "unk7Animation">
-	>;
+	>> {};
 
-	using BasicLODEffectParam = structure<impl::BasicLODEffectParam, "BasicLODEffectParam", void,
+	struct BasicLODEffectParam : simplerfl::nominal<structure<impl::BasicLODEffectParam, "BasicLODEffectParam", void,
 		field<strbuf<128>, "name">,
 		field<float, "threshold">
-	>;
+	>> {};
 
-	using BasicLODParamFlag = enumeration<impl::BasicLODParam::Flag, "BasicLODParam::Flag", unsigned char,
+	struct BasicLODParamFlag : simplerfl::nominal<enumeration<impl::BasicLODParam::Flag, "BasicLODParam::Flag", unsigned char,
 		option<"USE_NEGATIVE_ONE_UNK1864">
-	>;
+	>> {};
 
-	using BasicLODParam = structure<impl::BasicLODParam, "BasicLODParam", void,
+	struct BasicLODParam : simplerfl::nominal<structure<impl::BasicLODParam, "BasicLODParam", void,
 		field<unsigned char, "lodCount">,
 		field<unsigned char, "flags">,
 		field<BasicLODEffectParam[16], "lods">
-	>;
+	>> {};
 
-	using RaycastLODEffectParam = structure<impl::RaycastLODEffectParam, "RaycastLODEffectParam", void,
+	struct RaycastLODEffectParam : simplerfl::nominal<structure<impl::RaycastLODEffectParam, "RaycastLODEffectParam", void,
 		field<strbuf<128>, "name">,
 		field<unsigned int, "raycastFlags">
-	>;
+	>> {};
 
-	using RaycastLODParamRotationMode = enumeration<impl::RaycastLODParam::RotationMode, "RaycastLODParam::RotationMode", unsigned char,
+	struct RaycastLODParamRotationMode : simplerfl::nominal<enumeration<impl::RaycastLODParam::RotationMode, "RaycastLODParam::RotationMode", unsigned char,
 		option<"DISABLE">,
 		option<"ROTATE_TO_NORMAL">
-	>;
+	>> {};
 
-	using RaycastLODParamFlag = enumeration<impl::RaycastLODParam::Flag, "RaycastLODParam::Flag", unsigned int,
+	struct RaycastLODParamFlag : simplerfl::nominal<enumeration<impl::RaycastLODParam::Flag, "RaycastLODParam::Flag", unsigned int,
 		option<"UNK0">
-	>;
+	>> {};
 
 	// 0x140FEBE70
-	using RaycastLODParam = structure<impl::RaycastLODParam, "RaycastLODParam", void,
+	struct RaycastLODParam : simplerfl::nominal<structure<impl::RaycastLODParam, "RaycastLODParam", void,
 		field<float, "unkLifetime">,
 		field<math::Position, "from">,
 		field<math::Position, "to">,
@@ -413,7 +413,7 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<unsigned char, "lodCount">,
 		field<char[7], "gap12">,
 		field<RaycastLODEffectParam[16], "lods">
-	>;
+	>> {};
 
 	inline size_t get_lod_param_idx(const unsigned int& lodFlags) {
 		if (lodFlags & 2)//lodFlags.test(impl::ElementParam::LODFlag::ANIMATED))
@@ -424,12 +424,12 @@ namespace ucsl::resources::cemt::v100000::reflections {
 			return 0;
 	}
 
-	using LODParam = unionof<impl::LODParam, "LODParam", selector_resolver<size_t, field_resolver<unsigned int, "lodFlags">>::impl<get_lod_param_idx>,
+	struct LODParam : simplerfl::nominal<unionof<impl::LODParam, "LODParam", selector_resolver<size_t, field_resolver<unsigned int, "lodFlags">>::impl<get_lod_param_idx>,
 		field<BasicLODParam, "basic">,
 		field<RaycastLODParam, "raycast">
-	>;
+	>> {};
 
-	using UserParameterType = enumeration<impl::UserParameter::Type, "UserParameter::Type", unsigned int,
+	struct UserParameterType : simplerfl::nominal<enumeration<impl::UserParameter::Type, "UserParameter::Type", unsigned int,
 		option<"UNK0">,
 		option<"BOOL">,
 		option<"INT">,
@@ -438,7 +438,7 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		option<"STRING">,
 		option<"UNK1">,
 		option<"VECTOR4">
-	>;
+	>> {};
 
 	inline size_t get_user_parameter_data_ptr_idx(const impl::UserParameter::Type& type) {
 		switch (type) {
@@ -454,7 +454,7 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		}
 	}
 
-	using UserParameterDataPtr = unionof<impl::UserParameter::DataPtr, "UserParameter::DataPtr", selector_resolver<size_t, field_resolver<impl::UserParameter::Type, "type">>::impl<get_user_parameter_data_ptr_idx>,
+	struct UserParameterDataPtr : simplerfl::nominal<unionof<impl::UserParameter::DataPtr, "UserParameter::DataPtr", selector_resolver<size_t, field_resolver<impl::UserParameter::Type, "type">>::impl<get_user_parameter_data_ptr_idx>,
 		field<uint64_t, "unk0">,
 		field<bool*, "boolean">,
 		field<int*, "integer">,
@@ -462,21 +462,21 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<float*, "floating">,
 		field<const char*, "string">,
 		field<math::Position*, "vector">
-	>;
+	>> {};
 
-	using UserParameter = structure<impl::UserParameter, "UserParameter", void,
+	struct UserParameter : simplerfl::nominal<structure<impl::UserParameter, "UserParameter", void,
 		field<const char*, "name">,
 		field<UserParameterType, "type">,
 		field<unsigned int, "size">,
 		field<UserParameterDataPtr, "data">
-	>;
+	>> {};
 
-	using ElementParamLODFlag = enumeration<impl::ElementParam::LODFlag, "ElementParam::LODFlag", unsigned int,
+	struct ElementParamLODFlag : simplerfl::nominal<enumeration<impl::ElementParam::LODFlag, "ElementParam::LODFlag", unsigned int,
 		option<"BASIC">,
 		option<"ANIMATED">
-	>;
+	>> {};
 
-	using ElementParamParticleType = enumeration<impl::ElementParam::ParticleType, "ElementParam::ParticleType", unsigned char,
+	struct ElementParamParticleType : simplerfl::nominal<enumeration<impl::ElementParam::ParticleType, "ElementParam::ParticleType", unsigned char,
 		option<"UNK0">,
 		option<"UNK1">,
 		option<"UNK2">,
@@ -485,39 +485,39 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		option<"UNK5_CPU">,
 		option<"HISTORICAL_STRIPE">,
 		option<"POINT_LIGHT">
-	>;
+	>> {};
 
-	using ElementParamParticleUnkMode = enumeration<impl::ElementParam::ParticleUnkMode, "ElementParam::ParticleUnkMode", unsigned char,
+	struct ElementParamParticleUnkMode : simplerfl::nominal<enumeration<impl::ElementParam::ParticleUnkMode, "ElementParam::ParticleUnkMode", unsigned char,
 		option<"UNK0">,
 		option<"UNK1">
-	>;
+	>> {};
 
-	using ElementParamUnk0ParticleParam = structure<impl::ElementParam::Unk0ParticleParam, "ElementParam::Unk0ParticleParam", void,
+	struct ElementParamUnk0ParticleParam : simplerfl::nominal<structure<impl::ElementParam::Unk0ParticleParam, "ElementParam::Unk0ParticleParam", void,
 		field<unsigned int, "unk0">,
 		field<float, "unk1">
-	>;
+	>> {};
 
-	using ElementParamUnk1ParticleParam = structure<impl::ElementParam::Unk1ParticleParam, "ElementParam::Unk1ParticleParam", void,
+	struct ElementParamUnk1ParticleParam : simplerfl::nominal<structure<impl::ElementParam::Unk1ParticleParam, "ElementParam::Unk1ParticleParam", void,
 		field<unsigned int, "unk0">,
 		field<float, "unk1">
-	>;
+	>> {};
 
-	using ElementParamUnk2ParticleParam = structure<impl::ElementParam::Unk2ParticleParam, "ElementParam::Unk2ParticleParam", void,
+	struct ElementParamUnk2ParticleParam : simplerfl::nominal<structure<impl::ElementParam::Unk2ParticleParam, "ElementParam::Unk2ParticleParam", void,
 		field<unsigned int, "type">,
 		field<char[4], "pad">,
 		field<unsigned int, "unk0">,
 		field<float, "unk1">
-	>;
+	>> {};
 
-	using ElementParamUnk3ParticleParam = structure<impl::ElementParam::Unk3ParticleParam, "ElementParam::Unk3ParticleParam", void,
+	struct ElementParamUnk3ParticleParam : simplerfl::nominal<structure<impl::ElementParam::Unk3ParticleParam, "ElementParam::Unk3ParticleParam", void,
 		field<unsigned int, "type">,
 		field<bool, "unk2">,
 		field<char[3], "pad">,
 		field<unsigned int, "unk0">,
 		field<float, "unk1">
-	>;
+	>> {};
 
-	using ElementParamUnk4ParticleParam = structure<impl::ElementParam::Unk4ParticleParam, "ElementParam::Unk4ParticleParam", void,
+	struct ElementParamUnk4ParticleParam : simplerfl::nominal<structure<impl::ElementParam::Unk4ParticleParam, "ElementParam::Unk4ParticleParam", void,
 		field<unsigned int, "type">,
 		field<unsigned int, "unk3">,
 		field<char, "pad1">,
@@ -525,9 +525,9 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<unsigned char, "gap3">,
 		field<unsigned int, "unk0">,
 		field<float, "unk1">
-	>;
+	>> {};
 
-	using ElementParamUnk5ParticleParam = structure<impl::ElementParam::Unk5ParticleParam, "ElementParam::Unk5ParticleParam", void,
+	struct ElementParamUnk5ParticleParam : simplerfl::nominal<structure<impl::ElementParam::Unk5ParticleParam, "ElementParam::Unk5ParticleParam", void,
 		field<unsigned int, "type">,
 		field<unsigned char, "unk3">,
 		field<char[3], "pad">,
@@ -537,9 +537,9 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<unsigned char, "unk6">,
 		field<bool, "unk2">,
 		field<char[0x8], "pad2">
-	>;
+	>> {};
 
-	using ElementParamHistoricalStripeParticleParam = structure<impl::ElementParam::HistoricalStripeParticleParam, "ElementParam::HistoricalStripeParticleParam", void,
+	struct ElementParamHistoricalStripeParticleParam : simplerfl::nominal<structure<impl::ElementParam::HistoricalStripeParticleParam, "ElementParam::HistoricalStripeParticleParam", void,
 		field<unsigned int, "type">,
 		field<unsigned int, "unkStride">,
 		field<unsigned char, "unk1">,
@@ -550,11 +550,11 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<char, "pad2">,
 		field<unsigned int, "unkCount">,
 		field<char[0x4], "pad3">
-	>;
+	>> {};
 
-	using ElementParamPointLightParticleParam = structure<impl::ElementParam::PointLightParticleParam, "ElementParam::PointLightParticleParam", void,
+	struct ElementParamPointLightParticleParam : simplerfl::nominal<structure<impl::ElementParam::PointLightParticleParam, "ElementParam::PointLightParticleParam", void,
 		field<char[0x18], "pad">
-	>;
+	>> {};
 
 	inline size_t get_element_param_particle_param_idx(const impl::ElementParam::ParticleType& particleType) {
 		switch (particleType) {
@@ -562,7 +562,7 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		}
 	}
 
-	using ElementParamParticleParam = unionof<impl::ElementParam::ParticleParam, "ElementParam::ParticleParam", selector_resolver<size_t, field_resolver<impl::ElementParam::ParticleType, "particleType">>::impl<get_element_param_particle_param_idx>,
+	struct ElementParamParticleParam : simplerfl::nominal<unionof<impl::ElementParam::ParticleParam, "ElementParam::ParticleParam", selector_resolver<size_t, field_resolver<impl::ElementParam::ParticleType, "particleType">>::impl<get_element_param_particle_param_idx>,
 		field<ElementParamUnk0ParticleParam, "unk0">,
 		field<ElementParamUnk1ParticleParam, "unk1">,
 		field<ElementParamUnk2ParticleParam, "unk2">,
@@ -571,22 +571,22 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<ElementParamUnk5ParticleParam, "unk5">,
 		field<ElementParamHistoricalStripeParticleParam, "historicalStripe">,
 		field<ElementParamPointLightParticleParam, "pointLight">
-	>;
+	>> {};
 
-	using ElementParamGpuParticleFlag = enumeration<impl::ElementParam::GpuParticleFlag, "ElementParam::GpuParticleFlag", unsigned int,
+	struct ElementParamGpuParticleFlag : simplerfl::nominal<enumeration<impl::ElementParam::GpuParticleFlag, "ElementParam::GpuParticleFlag", unsigned int,
 		option<"IS_GPU">,
 		option<"UNK1">,
 		option<"UNK2">
-	>;
+	>> {};
 
-	using ElementParamTransformParamRandomAngleFlag = enumeration<impl::ElementParam::TransformParam::RandomAngleFlag, "ElementParam::TransformParam::RandomAngleFlag", unsigned char,
+	struct ElementParamTransformParamRandomAngleFlag : simplerfl::nominal<enumeration<impl::ElementParam::TransformParam::RandomAngleFlag, "ElementParam::TransformParam::RandomAngleFlag", unsigned char,
 		option<"CCW_90">,
 		option<"CW_90">,
 		option<"CW_180">,
 		option<"CW_0">
-	>;
+	>> {};
 
-	using ElementParamTransformParam = structure<impl::ElementParam::TransformParam, "ElementParam::TransformParam", void,
+	struct ElementParamTransformParam : simplerfl::nominal<structure<impl::ElementParam::TransformParam, "ElementParam::TransformParam", void,
 		field<JitteredVector3, "rotation">,
 		field<unsigned int, "rotationFlags">,
 		field<JitteredVector3, "randomizedDirectionRotation">,
@@ -598,14 +598,14 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<unsigned int, "sizeFlags">,
 		field<JitteredVector3, "scale">,
 		field<unsigned int, "scaleFlags">
-	>;
+	>> {};
 
-	using ElementParamUserParameterParam = structure<impl::ElementParam::UserParameterParam, "ElementParam::UserParameterParam", void,
+	struct ElementParamUserParameterParam : simplerfl::nominal<structure<impl::ElementParam::UserParameterParam, "ElementParam::UserParameterParam", void,
 		field<unsigned int, "userParameterCount">,
 		field<dynamic_carray<UserParameter, field_resolver<unsigned int, "userParameterCount">>*, "userParameters">
-	>;
+	>> {};
 
-	using ElementParamUpdateFlag = enumeration<impl::ElementParam::UpdateFlag, "ElementParam::UpdateFlag", unsigned int,
+	struct ElementParamUpdateFlag : simplerfl::nominal<enumeration<impl::ElementParam::UpdateFlag, "ElementParam::UpdateFlag", unsigned int,
 		option<"HAS_CHILDREN">,
 		option<"HAS_RANDOMIZED_ROTATION_DIRECTION">,
 		option<"HAS_FIXED_ANGULAR_VELOCITY">,
@@ -621,24 +621,24 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		option<"UNK12">,
 		option<"DISABLE_FIELDS">,
 		option<"UNK14">
-	>;
+	>> {};
 
-	using ElementParamModelParam = structure<impl::ElementParam::ModelParam, "ElementParam::ModelParam", void,
+	struct ElementParamModelParam : simplerfl::nominal<structure<impl::ElementParam::ModelParam, "ElementParam::ModelParam", void,
 		field<bool, "hasModel">,
 		field<unsigned char, "modelSetting1">,
 		field<strbuf<128>, "gap6b">,
 		field<strbuf<128>, "modelName">,
 		field<strbuf<128>, "skeletonName">,
 		field<strbuf<128>, "nodeAnimName">
-	>;
+	>> {};
 
-	using ElementParamDistanceScaleParam = structure<impl::ElementParam::DistanceScaleParam, "ElementParam::DistanceScaleParam", void,
+	struct ElementParamDistanceScaleParam : simplerfl::nominal<structure<impl::ElementParam::DistanceScaleParam, "ElementParam::DistanceScaleParam", void,
 		field<float, "min">,
 		field<float, "max">,
 		field<float, "multiplier">
-	>;
+	>> {};
 
-	using ElementParam = structure<impl::ElementParam, "ElementParam", void,
+	struct ElementParam : simplerfl::nominal<structure<impl::ElementParam, "ElementParam", void,
 		field<ElementParamTransformParam, "transformParam">,
 		field<ColorParam[2], "colorParams">,
 		field<JitteredValue, "lifetime">,
@@ -675,15 +675,15 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<uint64_t, "gpuOtherTexture">,
 		field<unsigned int, "lodFlags">,
 		field<LODParam, "lodParam">
-	>;
+	>> {};
 
-	using EmitterParamTransformParamTransformType = enumeration<impl::EmitterParam::TransformParam::TransformType, "EmitterParam::TransformParam::TransformType", unsigned int,
+	struct EmitterParamTransformParamTransformType : simplerfl::nominal<enumeration<impl::EmitterParam::TransformParam::TransformType, "EmitterParam::TransformParam::TransformType", unsigned int,
 		option<"UNK0">,
 		option<"UNK1">,
 		option<"ROTATED">
-	>;
+	>> {};
 
-	using EmitterParamTransformParam = structure<impl::EmitterParam::TransformParam, "EmitterParam::TransformParam", void,
+	struct EmitterParamTransformParam : simplerfl::nominal<structure<impl::EmitterParam::TransformParam, "EmitterParam::TransformParam", void,
 		field<math::Position, "position">,
 		field<math::Position, "rotation">,
 		field<math::Position, "scale">,
@@ -691,9 +691,9 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<AnimationParam*, "positionAnimation">,
 		field<AnimationParam*, "rotationAnimation">,
 		field<AnimationParam*, "scaleAnimation">
-	>;
+	>> {};
 
-	using EmitterParamEmissionParamShape = enumeration<impl::EmitterParam::EmissionParam::Shape, "EmitterParam::EmissionParam::Shape", unsigned int,
+	struct EmitterParamEmissionParamShape : simplerfl::nominal<enumeration<impl::EmitterParam::EmissionParam::Shape, "EmitterParam::EmissionParam::Shape", unsigned int,
 		option<"POINT">,
 		option<"SPHERE">,
 		option<"DISC">,
@@ -703,9 +703,9 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		option<"CUBE">,
 		option<"MESH">,
 		option<"FIXED">
-	>;
+	>> {};
 
-	using EmitterParamEmissionParam = structure<impl::EmitterParam::EmissionParam, "EmitterParam::EmissionParam", void,
+	struct EmitterParamEmissionParam : simplerfl::nominal<structure<impl::EmitterParam::EmissionParam, "EmitterParam::EmissionParam", void,
 		field<EmitterParamEmissionParamShape, "shape">,
 		field<math::Position, "positionJitter">,
 		field<float, "spread">,
@@ -719,19 +719,19 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<AnimationParam*, "spreadAnimation">,
 		field<AnimationParam*, "startAngleAnimation">,
 		field<AnimationParam*, "endAngleAnimation">
-	>;
+	>> {};
 
-	using EmitterParamEmitParamEmitMode = enumeration<impl::EmitterParam::EmitParam::EmitMode, "EmitterParam::EmitParam::EmitMode", unsigned int,
+	struct EmitterParamEmitParamEmitMode : simplerfl::nominal<enumeration<impl::EmitterParam::EmitParam::EmitMode, "EmitterParam::EmitParam::EmitMode", unsigned int,
 		option<"CONTINUOUS">,
 		option<"INTERVAL">
-	>;
+	>> {};
 
-	using EmitterParamEmitParamAttenuationMode = enumeration<impl::EmitterParam::EmitParam::AttenuationMode, "EmitterParam::EmitParam::AttenuationMode", unsigned char,
+	struct EmitterParamEmitParamAttenuationMode : simplerfl::nominal<enumeration<impl::EmitterParam::EmitParam::AttenuationMode, "EmitterParam::EmitParam::AttenuationMode", unsigned char,
 		option<"FIXED">,
 		option<"POSE_POSITION">
-	>;
+	>> {};
 
-	using EmitterParamEmitParam = structure<impl::EmitterParam::EmitParam, "EmitterParam::EmitParam", void,
+	struct EmitterParamEmitParam : simplerfl::nominal<structure<impl::EmitterParam::EmitParam, "EmitterParam::EmitParam", void,
 		field<EmitterParamEmitParamEmitMode, "emissionMode">,
 		field<JitteredValue, "emitInterval">,
 		field<JitteredValue, "emissionCount">,
@@ -743,26 +743,26 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<float, "startDelay">,
 		field<float, "fadeSpeed">,
 		field<AnimationParam*, "emissionCountAnimation">
-	>;
+	>> {};
 
-	using EmitterParamDeathParamDeathMode = enumeration<impl::EmitterParam::DeathParam::DeathMode, "EmitterParam::DeathParam::DeathMode", unsigned int,
+	struct EmitterParamDeathParamDeathMode : simplerfl::nominal<enumeration<impl::EmitterParam::DeathParam::DeathMode, "EmitterParam::DeathParam::DeathMode", unsigned int,
 		option<"WAIT_FOR_ELEMENT">,
 		option<"KILL_AFTER_DELAY">,
 		option<"WAIT_FOR_ELEMENTS_OR_KILL_AFTER_DELAY">,
 		option<"IMMEDIATE">
-	>;
+	>> {};
 
-	using EmitterParamDeathParam = structure<impl::EmitterParam::DeathParam, "EmitterParam::DeathParam", void,
+	struct EmitterParamDeathParam : simplerfl::nominal<structure<impl::EmitterParam::DeathParam, "EmitterParam::DeathParam", void,
 		field<EmitterParamDeathParamDeathMode, "mode">,
 		field<float, "killDelay">
-	>;
+	>> {};
 
-	using EmitterParamEmissionDynamicsParamSpreadDirectionType = enumeration<impl::EmitterParam::EmissionDynamicsParam::Settings::SpreadDirectionType, "EmitterParam::EmissionDynamicsParam::Settings::SpreadDirectionType", unsigned int,
+	struct EmitterParamEmissionDynamicsParamSpreadDirectionType : simplerfl::nominal<enumeration<impl::EmitterParam::EmissionDynamicsParam::Settings::SpreadDirectionType, "EmitterParam::EmissionDynamicsParam::Settings::SpreadDirectionType", unsigned int,
 		option<"DIRECTION">,
 		option<"ANGLES">
-	>;
+	>> {};
 	
-	using EmitterParamEmissionDynamicsParamSettings = structure<impl::EmitterParam::EmissionDynamicsParam::Settings, "EmitterParam::EmissionDynamicsParam::Settings", void,
+	struct EmitterParamEmissionDynamicsParamSettings : simplerfl::nominal<structure<impl::EmitterParam::EmissionDynamicsParam::Settings, "EmitterParam::EmissionDynamicsParam::Settings", void,
 		field<float, "direction1Velocity">,
 		field<float, "direction2Velocity">,
 		field<float, "randomDirectionVelocity">,
@@ -774,9 +774,9 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<math::Position, "worldSpreadAnglesOrDirection">,
 		field<float, "initialVelocityJitter">,
 		field<float, "velocityJitter">
-	>;
+	>> {};
 
-	using EmitterParamEmissionDynamicsParam = structure<impl::EmitterParam::EmissionDynamicsParam, "EmitterParam::EmissionDynamicsParam", void,
+	struct EmitterParamEmissionDynamicsParam : simplerfl::nominal<structure<impl::EmitterParam::EmissionDynamicsParam, "EmitterParam::EmissionDynamicsParam", void,
 		field<EmitterParamEmissionDynamicsParamSettings, "settings">,
 		field<AnimationParam*, "direction1VelocityAnimation">,
 		field<AnimationParam*, "direction2VelocityAnimation">,
@@ -785,17 +785,17 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<AnimationParam*, "worldSpreadVelocityAnimation">,
 		field<AnimationParam*, "worldSpreadAnimation">,
 		field<AnimationParam*, "worldSpreadAnglesOrDirectionAnimation">
-	>;
+	>> {};
 
-	using EmitterParamInheritFlag = enumeration<impl::EmitterParam::InheritFlag, "EmitterParam::InheritFlag", unsigned int,
+	struct EmitterParamInheritFlag : simplerfl::nominal<enumeration<impl::EmitterParam::InheritFlag, "EmitterParam::InheritFlag", unsigned int,
 		option<"TRANSLATION_RAW">,
 		option<"ROTATION">,
 		option<"TRANSLATION">,
 		option<"TRANSLATION_RELATIVE">,
 		option<"INHERIT_DIRECT ">
-	>;
+	>> {};
 
-	using EmitterParamUnkFlags = enumeration<impl::EmitterParam::UnkFlags, "EmitterParam::UnkFlags", unsigned int,
+	struct EmitterParamUnkFlags : simplerfl::nominal<enumeration<impl::EmitterParam::UnkFlags, "EmitterParam::UnkFlags", unsigned int,
 		option<"UNK0">,
 		option<"UNK1">,
 		option<"UNK2">,
@@ -808,74 +808,74 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		option<"UNK9">,
 		option<"UNK10">,
 		option<"UNK11">
-	>;
+	>> {};
 
-	using EmitterParamCullMode = enumeration<impl::EmitterParam::CullMode, "EmitterParam::CullMode", unsigned int,
+	struct EmitterParamCullMode : simplerfl::nominal<enumeration<impl::EmitterParam::CullMode, "EmitterParam::CullMode", unsigned int,
 		option<"NONE">,
 		option<"FRONT">,
 		option<"BACK">
-	>;
+	>> {};
 
-	using EmitterParamMaskType1 = enumeration<impl::EmitterParam::MaskType1, "EmitterParam::MaskType1", unsigned int,
+	struct EmitterParamMaskType1 : simplerfl::nominal<enumeration<impl::EmitterParam::MaskType1, "EmitterParam::MaskType1", unsigned int,
 		option<"UNK0">,
 		option<"UNK1">,
 		option<"UNK2">,
 		option<"UNK3">
-	>;
+	>> {};
 
-	using EmitterParamMaskType2 = enumeration<impl::EmitterParam::MaskType2, "EmitterParam::MaskType2", unsigned int,
+	struct EmitterParamMaskType2 : simplerfl::nominal<enumeration<impl::EmitterParam::MaskType2, "EmitterParam::MaskType2", unsigned int,
 		option<"UNK0">,
 		option<"UNK1">,
 		option<"UNK2">,
 		option<"UNK3">,
 		option<"UNK4">
-	>;
+	>> {};
 
-	using EmitterParamMaskType3 = enumeration<impl::EmitterParam::MaskType3, "EmitterParam::MaskType3", unsigned int,
+	struct EmitterParamMaskType3 : simplerfl::nominal<enumeration<impl::EmitterParam::MaskType3, "EmitterParam::MaskType3", unsigned int,
 		option<"UNK0">,
 		option<"UNK1">,
 		option<"UNK2">
-	>;
+	>> {};
 
-	using EmitterParamDepthMode = enumeration<impl::EmitterParam::DepthMode, "EmitterParam::DepthMode", unsigned int,
+	struct EmitterParamDepthMode : simplerfl::nominal<enumeration<impl::EmitterParam::DepthMode, "EmitterParam::DepthMode", unsigned int,
 		option<"BLENDING_ENABLED_WITH_DEPTH_TEST">,
 		option<"BLENDING_ENABLED">,
 		option<"BLENDING_DISABLED_WITH_DEPTH_TEST_AND_DEPTH_WRITE">,
 		option<"BLENDING_DISABLED_WITH_DEPTH_TEST_AND_DEPTH_WRITE_2">,
 		option<"BLENDING_ENABLED_WITH_DEPTH_TEST_AND_DEPTH_WRITE">
-	>;
+	>> {};
 
-	using EmitterParamBlendMode = enumeration<impl::EmitterParam::BlendMode, "EmitterParam::BlendMode", unsigned int,
+	struct EmitterParamBlendMode : simplerfl::nominal<enumeration<impl::EmitterParam::BlendMode, "EmitterParam::BlendMode", unsigned int,
 		option<"MIX">,
 		option<"ADD">,
 		option<"MULTIPLY">,
 		option<"SUBTRACT">
-	>;
+	>> {};
 
-	using EmitterParamBillboardType = enumeration<impl::EmitterParam::BillboardType, "EmitterParam::BillboardType", unsigned char,
+	struct EmitterParamBillboardType : simplerfl::nominal<enumeration<impl::EmitterParam::BillboardType, "EmitterParam::BillboardType", unsigned char,
 		option<"UNK0">,
 		option<"UNK1">,
 		option<"UNK2">
-	>;
+	>> {};
 
-	using EmitterParamUnk0ParamFlag = enumeration<impl::EmitterParam::Unk0Param::Flag, "EmitterParam::Unk0Param::Flag", unsigned char,
+	struct EmitterParamUnk0ParamFlag : simplerfl::nominal<enumeration<impl::EmitterParam::Unk0Param::Flag, "EmitterParam::Unk0Param::Flag", unsigned char,
 		option<"UNK0">,
 		option<"UNK1">
-	>;
+	>> {};
 
-	using EmitterParamUnk0ParamMode = enumeration<impl::EmitterParam::Unk0Param::Mode, "EmitterParam::Unk0Param::Mode", unsigned char,
+	struct EmitterParamUnk0ParamMode : simplerfl::nominal<enumeration<impl::EmitterParam::Unk0Param::Mode, "EmitterParam::Unk0Param::Mode", unsigned char,
 		option<"ANISOTROPIC">,
 		option<"ISOTROPIC">
-	>;
+	>> {};
 
-	using EmitterParamUnk0Param = structure<impl::EmitterParam::Unk0Param, "EmitterParam::Unk0Param", void,
+	struct EmitterParamUnk0Param : simplerfl::nominal<structure<impl::EmitterParam::Unk0Param, "EmitterParam::Unk0Param", void,
 		field<unsigned char, "flags">,
 		field<EmitterParamUnk0ParamMode, "mode">,
 		field<math::Position, "position">,
 		field<math::Position, "scale">
-	>;
+	>> {};
 
-	using EmitterParam = structure<impl::EmitterParam, "EmitterParam", void,
+	struct EmitterParam : simplerfl::nominal<structure<impl::EmitterParam, "EmitterParam", void,
 		field<EmitterParamTransformParam, "transformParam">,
 		field<EmitterParamEmissionParam, "emissionParam">,
 		field<EmitterParamEmitParam, "emitParam">,
@@ -927,9 +927,9 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<EmitterParamMaskType2, "unkType3">,
 		field<unsigned int, "unkType4">,
 		field<ElementParam, "elementParam">
-	>;
+	>> {};
 
-	using EffectParam = structure<impl::EffectParam, "EffectParam", void,
+	struct EffectParam : simplerfl::nominal<structure<impl::EffectParam, "EffectParam", void,
 		field<char[3], "magic">,
 		field<bool, "resolved">,
 		field<unsigned char, "majorVersion">,
@@ -940,7 +940,7 @@ namespace ucsl::resources::cemt::v100000::reflections {
 		field<unsigned int, "animationBufferSize">,
 		field<unsigned int, "emitterCount">,
 		field<EmitterParam, "emitterParam">
-	>;
+	>> {};
 }
 
 namespace simplerfl {
