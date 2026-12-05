@@ -18,39 +18,54 @@ namespace ucsl::reflections {
 		field<float, "y">
 	>> {};
 
-	using Vector3 = aligned<16, structure<math::Vector3, "Vector3", void,
-		field<float, "x">,
-		field<float, "y">,
-		field<float, "z">
-	>>;
+	namespace unaligned {
+		struct Vector3 : simplerfl::nominal<structure<math::Vector3, "Vector3", void,
+			field<float, "x">,
+			field<float, "y">,
+			field<float, "z">
+		>> {};
+	}
+	using Vector3 = aligned<16, unaligned::Vector3>;
 
-	using Vector4 = aligned<16, structure<math::Vector4, "Vector4", void,
-		field<float, "x">,
-		field<float, "y">,
-		field<float, "z">,
-		field<float, "w">
-	>>;
+	namespace unaligned {
+		struct Vector4 : simplerfl::nominal<structure<math::Vector4, "Vector4", void,
+			field<float, "x">,
+			field<float, "y">,
+			field<float, "z">,
+			field<float, "w">
+		>> {};
+	}
+	using Vector4 = aligned<16, unaligned::Vector4>;
 
-	using Quaternion = aligned<16, structure<math::Quaternion, "Quaternion", void,
-		field<float, "x">,
-		field<float, "y">,
-		field<float, "z">,
-		field<float, "w">
-	>>;
+	namespace unaligned {
+		struct Quaternion : simplerfl::nominal<structure<math::Quaternion, "Quaternion", void,
+			field<float, "x">,
+			field<float, "y">,
+			field<float, "z">,
+			field<float, "w">
+		>> {};
+	}
+	using Quaternion = aligned<16, unaligned::Quaternion>;
 
-	using Matrix34 = aligned<16, structure<math::Matrix34, "Matrix34", void,
-		field<Vector4, "t">,
-		field<Vector4, "u">,
-		field<Vector4, "v">,
-		field<Vector4, "w">
-	>>;
+	namespace unaligned {
+		struct Matrix34 : simplerfl::nominal<structure<math::Matrix34, "Matrix34", void,
+			field<::ucsl::reflections::Vector4, "t">,
+			field<::ucsl::reflections::Vector4, "u">,
+			field<::ucsl::reflections::Vector4, "v">,
+			field<::ucsl::reflections::Vector4, "w">
+		>> {};
+	}
+	using Matrix34 = aligned<16, unaligned::Matrix34>;
 
-	using Matrix44 = aligned<16, structure<math::Matrix44, "Matrix44", void,
-		field<Vector4, "t">,
-		field<Vector4, "u">,
-		field<Vector4, "v">,
-		field<Vector4, "w">
-	>>;
+	namespace unaligned {
+		struct Matrix44 : simplerfl::nominal<structure<math::Matrix44, "Matrix44", void,
+			field<::ucsl::reflections::Vector4, "t">,
+			field<::ucsl::reflections::Vector4, "u">,
+			field<::ucsl::reflections::Vector4, "v">,
+			field<::ucsl::reflections::Vector4, "w">
+		>> {};
+	}
+	using Matrix44 = aligned<16, unaligned::Matrix44>;
 
 	struct Position : simplerfl::nominal<structure<math::Position, "Position", void,
 		field<float, "x">,

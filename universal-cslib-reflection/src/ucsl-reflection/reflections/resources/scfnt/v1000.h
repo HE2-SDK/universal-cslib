@@ -12,10 +12,13 @@ namespace ucsl::resources::scfnt::v1000::reflections {
 
     namespace impl = ::ucsl::resources::scfnt::v1000::reflections;
 
-    using SubCharacter = aligned<8, structure<impl::SubCharacter, "SubCharacter", void,
-        field<wchar_t, "character">,
-        field<short, "spacing">
-    >>;
+    namespace unaligned {
+        struct SubCharacter : simplerfl::nominal<structure<impl::SubCharacter, "SubCharacter", void,
+            field<wchar_t, "character">,
+            field<short, "spacing">
+        >> {};
+    }
+    using SubCharacter = aligned<8, unaligned::SubCharacter>;
 
     struct Character : simplerfl::nominal<structure<impl::Character, "Character", void,
         field<wchar_t, "character">,
