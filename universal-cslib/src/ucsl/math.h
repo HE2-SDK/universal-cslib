@@ -3,7 +3,7 @@
 #ifndef EXPORTING_TYPES
 #ifndef NO_EIGEN_MATH
 #include <Eigen/Eigen>
-// #include <unsupported/Eigen/AlignedVector3>
+#include <unsupported/Eigen/AlignedVector3>
 
 #include "newtype.h"
 
@@ -12,8 +12,8 @@ namespace ucsl::math {
 		using UnalignedQuaternion = Eigen::Quaternion<float, Eigen::DontAlign>;
 	}
 	UCSL_NEWTYPE(Vector2, Eigen::Vector2f, Matrix);
-	// UCSL_NEWTYPE(Vector3, Eigen::AlignedVector3<float>, AlignedVector3);
-	UCSL_NEWTYPE_ALIGNED(Vector3, Eigen::Vector3f, Matrix, 16);
+	 UCSL_NEWTYPE(Vector3, Eigen::AlignedVector3<float>, AlignedVector3);
+	//UCSL_NEWTYPE_ALIGNED(Vector3, Eigen::Vector3f, Matrix, 16);
 	UCSL_NEWTYPE(Vector4, Eigen::Vector4f, Matrix);
 	UCSL_NEWTYPE(Quaternion, Eigen::Quaternionf, Quaternion);
 	UCSL_NEWTYPE(Matrix34, Eigen::Affine3f, Transform);

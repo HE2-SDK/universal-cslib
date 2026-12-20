@@ -66,10 +66,13 @@ namespace ucsl::containers::arrays {
 		~ArrayBase() {
 			auto* allocator = get_allocator();
 
-			std::destroy(begin(), end());
+			clear();
 
-			if (allocator && !is_deallocation_disabled())
+			if (allocator && !is_deallocation_disabled()) {
 				allocator->Free(buffer);
+				buffer = nullptr;
+				capacity_and_flags = DONT_DEALLOCATE_FLAG;
+			}
 		}
 
 		// CSL specifics

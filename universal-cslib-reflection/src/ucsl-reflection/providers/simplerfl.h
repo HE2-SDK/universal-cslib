@@ -17,20 +17,23 @@ namespace ucsl::reflection::providers {
 	template<typename T> struct requires_accessors_desugared;
 	template<typename T> struct requires_accessors;
 
-	template<typename Type> struct requires_accessors_desugared<primitive<Type>> { static constexpr bool value = false; };
-	template<typename Repr, strlit name, typename Underlying, typename... Options> struct requires_accessors_desugared<enumeration<Repr, name, Underlying, Options...>> { static constexpr bool value = false; };
-	template<typename Underlying, typename... Components> struct requires_accessors_desugared<bitfield<Underlying, Components...>> { static constexpr bool value = false; };
-	template<typename Type> struct requires_accessors_desugared<pointer<Type>> { static constexpr bool value = requires_accessors<typename pointer<Type>::target>::value; };
-	template<typename Type, typename Resolver> struct requires_accessors_desugared<dynamic_carray<Type, Resolver>> { static constexpr bool value = true; };
-	template<typename Type, size_t size> struct requires_accessors_desugared<static_carray<Type, size>> { static constexpr bool value = requires_accessors<typename static_carray<Type, size>::type>::value; };
-	template<typename Repr, strlit name, typename Base, typename... Fields> struct requires_accessors_desugared<structure<Repr, name, Base, Fields...>> { static constexpr bool value = (requires_accessors<typename Fields::type>::value || ...); };
-	template<typename Repr, strlit name, typename Parent, typename Resolver, typename... Fields> struct requires_accessors_desugared<unionof<Repr, name, Parent, Resolver, Fields...>> { static constexpr bool value = true; };
-	template<typename Repr, Repr v> struct requires_accessors_desugared<ucsl::reflection::constant<Repr, v>> { static constexpr bool value = false; };
-	template<typename Resolver> struct requires_accessors_desugared<ucsl::reflection::rflclass<Resolver>> { static constexpr bool value = true; };
-	template<typename Resolver> struct requires_accessors_desugared<ucsl::reflection::spawner_data_rflclass<Resolver>> { static constexpr bool value = true; };
-	template<typename Resolver> struct requires_accessors_desugared<ucsl::reflection::component_data_rflclass<Resolver>> { static constexpr bool value = true; };
-	template<typename Type, typename AllocatorSystem> struct requires_accessors_desugared<ucsl::reflection::array<Type, AllocatorSystem>> { static constexpr bool value = requires_accessors<typename ucsl::reflection::array<Type, AllocatorSystem>::type>::value; };
-	template<typename Type, typename AllocatorSystem> struct requires_accessors_desugared<ucsl::reflection::tarray<Type, AllocatorSystem>> { static constexpr bool value = requires_accessors<typename ucsl::reflection::tarray<Type, AllocatorSystem>::type>::value; };
+	template<typename T> struct requires_accessors_fields;
+	template<typename... Fields> struct requires_accessors_fields<std::tuple<Fields...>> { static constexpr bool value = (requires_accessors<typename Fields::type>::value || ...); };
+
+	template<typename Type> requires (Type::desc_type == DESCTYPE_PRIMITIVE) struct requires_accessors_desugared<Type> { static constexpr bool value = false; };
+	template<typename Type> requires (Type::desc_type == DESCTYPE_CONSTANT) struct requires_accessors_desugared<Type> { static constexpr bool value = false; };
+	template<typename Type> requires (Type::desc_type == DESCTYPE_ENUMERATION) struct requires_accessors_desugared<Type> { static constexpr bool value = false; };
+	template<typename Type> requires (Type::desc_type == DESCTYPE_BITFIELD) struct requires_accessors_desugared<Type> { static constexpr bool value = false; };
+	template<typename Type> requires (Type::desc_type == DESCTYPE_POINTER) struct requires_accessors_desugared<Type> { static constexpr bool value = requires_accessors<typename Type::target>::value; };
+	template<typename Type> requires (Type::desc_type == DESCTYPE_ARRAY) struct requires_accessors_desugared<Type> { static constexpr bool value = requires_accessors<typename Type::type>::value; };
+	template<typename Type> requires (Type::desc_type == DESCTYPE_TARRAY) struct requires_accessors_desugared<Type> { static constexpr bool value = requires_accessors<typename Type::type>::value; };
+	template<typename Type> requires (Type::desc_type == DESCTYPE_DYNAMIC_CARRAY) struct requires_accessors_desugared<Type> { static constexpr bool value = true; };
+	template<typename Type> requires (Type::desc_type == DESCTYPE_STATIC_CARRAY) struct requires_accessors_desugared<Type> { static constexpr bool value = requires_accessors<typename Type::type>::value; };
+	template<typename Type> requires (Type::desc_type == DESCTYPE_UNION) struct requires_accessors_desugared<Type> { static constexpr bool value = true; };
+	template<typename Type> requires (Type::desc_type == DESCTYPE_STRUCTURE) struct requires_accessors_desugared<Type> { static constexpr bool value = requires_accessors_fields<typename Type::fields>::value; };
+	template<typename Type> requires (Type::desc_type == DESCTYPE_RFLCLASS) struct requires_accessors_desugared<Type> { static constexpr bool value = true; };
+	template<typename Type> requires (Type::desc_type == DESCTYPE_COMPONENT_DATA) struct requires_accessors_desugared<Type> { static constexpr bool value = true; };
+	template<typename Type> requires (Type::desc_type == DESCTYPE_SPAWNER_DATA_RFLCLASS) struct requires_accessors_desugared<Type> { static constexpr bool value = true; };
 	template<typename T> static constexpr bool requires_accessors_desugared_v = requires_accessors_desugared<T>::value;
 
 	template<typename T> struct requires_accessors { static constexpr bool value = requires_accessors_desugared_v<desugar_t<T>>; };

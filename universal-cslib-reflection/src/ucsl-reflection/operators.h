@@ -87,19 +87,17 @@ namespace ucsl::reflection {
 }
 
 namespace simplerfl {
-    template<typename Repr, Repr value> struct is_realigned<ucsl::reflection::constant<Repr, value>> { static constexpr bool value = false; };
-    template<typename Resolver> struct is_realigned<ucsl::reflection::rflclass<Resolver>> { static constexpr bool value = false; };
-    template<typename Resolver> struct is_realigned<ucsl::reflection::spawner_data_rflclass<Resolver>> { static constexpr bool value = false; };
-    template<typename Resolver> struct is_realigned<ucsl::reflection::component_data_rflclass<Resolver>> { static constexpr bool value = false; };
-    template<typename Type, typename AllocatorSystem> struct is_realigned<ucsl::reflection::array<Type, AllocatorSystem>> { static constexpr bool value = false; };
-    template<typename Type, typename AllocatorSystem> struct is_realigned<ucsl::reflection::tarray<Type, AllocatorSystem>> { static constexpr bool value = false; };
-    //template<typename AddrRepr, typename Type> struct is_realigned<ucsl::reflection::offset<AddrRepr, Type>> { static constexpr bool value = false; };
+    //template<typename Type> requires (Type::desc_type == DESCTYPE_CONSTANT) struct is_realigned<Type> { static constexpr bool value = false; };
+    //template<typename Type> requires (Type::desc_type == DESCTYPE_RFLCLASS) struct is_realigned<Type> { static constexpr bool value = false; };
+    //template<typename Type> requires (Type::desc_type == DESCTYPE_SPAWNER_DATA_RFLCLASS) struct is_realigned<Type> { static constexpr bool value = false; };
+    //template<typename Type> requires (Type::desc_type == DESCTYPE_COMPONENT_DATA) struct is_realigned<Type> { static constexpr bool value = false; };
+    //template<typename Type> requires (Type::desc_type == DESCTYPE_ARRAY) struct is_realigned<Type> { static constexpr bool value = false; };
+    //template<typename Type> requires (Type::desc_type == DESCTYPE_TARRAY) struct is_realigned<Type> { static constexpr bool value = false; };
 
-    template<typename Repr, long long value> struct representation<ucsl::reflection::constant<Repr, value>> { using type = Repr; };
-    template<typename Resolver> struct representation<ucsl::reflection::rflclass<Resolver>> { static_assert("Cannot get representation of dynamic type."); using type = void; };
-    template<typename Resolver> struct representation<ucsl::reflection::spawner_data_rflclass<Resolver>> { static_assert("Cannot get representation of dynamic type."); using type = void; };
-    template<typename Resolver> struct representation<ucsl::reflection::component_data_rflclass<Resolver>> { static_assert("Cannot get representation of dynamic type."); using type = void; };
-    template<typename Type, typename AllocatorSystem> struct representation<ucsl::reflection::array<Type, AllocatorSystem>> { using type = ucsl::containers::arrays::Array<typename representation<typename ucsl::reflection::array<Type, AllocatorSystem>::type>::type, AllocatorSystem>; };
-    template<typename Type, typename AllocatorSystem> struct representation<ucsl::reflection::tarray<Type, AllocatorSystem>> { using type = ucsl::containers::arrays::TArray<typename representation<typename ucsl::reflection::tarray<Type, AllocatorSystem>::type>::type, AllocatorSystem>; };
-    //template<typename AddrRepr, typename Type> struct representation<ucsl::reflection::offset<AddrRepr, Type>> { using type = AddrRepr; };
+    template<typename Type> requires (Type::desc_type == ucsl::reflection::DESCTYPE_CONSTANT) struct representation<Type> { using type = typename Type::repr; };
+    template<typename Type> requires (Type::desc_type == ucsl::reflection::DESCTYPE_RFLCLASS) struct representation<Type> { static_assert("Cannot get representation of dynamic type."); using type = void; };
+    template<typename Type> requires (Type::desc_type == ucsl::reflection::DESCTYPE_SPAWNER_DATA_RFLCLASS) struct representation<Type> { static_assert("Cannot get representation of dynamic type."); using type = void; };
+    template<typename Type> requires (Type::desc_type == ucsl::reflection::DESCTYPE_COMPONENT_DATA) struct representation<Type> { static_assert("Cannot get representation of dynamic type."); using type = void; };
+    template<typename Type> requires (Type::desc_type == ucsl::reflection::DESCTYPE_ARRAY) struct representation<Type> { using type = ucsl::containers::arrays::Array<typename Type::type, typename Type::allocator_system>; };
+    template<typename Type> requires (Type::desc_type == ucsl::reflection::DESCTYPE_TARRAY) struct representation<Type> { using type = ucsl::containers::arrays::TArray<typename Type::type, typename Type::allocator_system>; };
 }
