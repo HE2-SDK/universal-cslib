@@ -9,9 +9,35 @@ namespace ucsl::resources::sobj::v1 {
 		ucsl::math::Position rotation;
 	};
 
+	enum ReplicationAlignment : unsigned char {
+		NONE,
+		GROUND,
+		GUIDE,
+		GRIND,
+		SV,
+		CIRCLE,
+		UNK6,
+		UNK7,
+		UNK8,
+		UNK9,
+		UNK10,
+		UNK11,
+		UNK12,
+		UNK13,
+		UNK14,
+		UNK15,
+	};
+
+	enum ReplicationLayout : unsigned char {
+		FRONT,
+		SIDE,
+		UP,
+	};
+
 	template<typename AllocatorSystem>
 	struct ObjectData {
-		ucsl::objectids::ObjectIdV1 id;
+		ucsl::objectids::ObjectIdV0 id;
+		unsigned char replicationFlags;
 		unsigned int objectClassId;
 		unsigned int bvhNode;
 		float replicationInterval;

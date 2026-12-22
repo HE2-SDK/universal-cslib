@@ -87,6 +87,10 @@ namespace ucsl::reflections {
 		field<erased<memory::IAllocator*>, "allocator">
 	>;
 
+	using ObjectIdV0 = structure<objectids::ObjectIdV0, "ObjectId", void,
+		field<unsigned short, "id">
+	>;
+
 	using ObjectIdV1 = structure<objectids::ObjectIdV1, "ObjectId", void,
 		field<unsigned int, "id">
 	>;
@@ -110,6 +114,7 @@ namespace simplerfl {
 	template<typename T, typename AllocatorSystem> struct canonical<ucsl::containers::arrays::Array<T, AllocatorSystem>> { using type = ucsl::reflection::array<T, AllocatorSystem>; };
 	template<typename T, typename AllocatorSystem> struct canonical<ucsl::containers::arrays::TArray<T, AllocatorSystem>> { using type = ucsl::reflection::tarray<T, AllocatorSystem>; };
 	template<> struct canonical<ucsl::strings::VariableString> { using type = primitive<ucsl::strings::VariableString>; };
+	template<> struct canonical<ucsl::objectids::ObjectIdV0> { using type = primitive<ucsl::objectids::ObjectIdV0>; };
 	template<> struct canonical<ucsl::objectids::ObjectIdV1> { using type = primitive<ucsl::objectids::ObjectIdV1>; };
 	template<> struct canonical<ucsl::objectids::ObjectIdV2> { using type = primitive<ucsl::objectids::ObjectIdV2>; };
 	template<ucsl::colors::ChannelOrder order> struct canonical<ucsl::colors::Color8<order>> { using type = primitive<ucsl::colors::Color8<order>>; };

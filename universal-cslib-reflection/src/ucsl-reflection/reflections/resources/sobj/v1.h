@@ -15,10 +15,35 @@ namespace ucsl::resources::sobj::v1::reflections {
 		field<math::Position, "rotation">
 	> {};
 
+	struct ReplicationAlignment : enumeration<impl::ReplicationAlignment, "ReplicationAlignment", unsigned char,
+		option<"NONE">,
+		option<"GROUND">,
+		option<"GUIDE">,
+		option<"GRIND">,
+		option<"SV">,
+		option<"CIRCLE">,
+		option<"UNK6">,
+		option<"UNK7">,
+		option<"UNK8">,
+		option<"UNK9">,
+		option<"UNK10">,
+		option<"UNK11">,
+		option<"UNK12">,
+		option<"UNK13">,
+		option<"UNK14">,
+		option<"UNK15">
+	> {};
+
+	struct ReplicationLayout : enumeration<impl::ReplicationLayout, "ReplicationLayout", unsigned char,
+		option<"FRONT">,
+		option<"SIDE">,
+		option<"UP">
+	> {};
+
 	struct get_object_type {
 		inline std::string operator()(const auto& parent, const auto& root) {
 			auto objectAddr = &parent;
-			auto objectId = static_cast<ucsl::objectids::ObjectIdV1>(parent.template get_field<"id">().as_primitive().template as<ucsl::objectids::ObjectIdV1>());
+			auto objectId = static_cast<ucsl::objectids::ObjectIdV0>(parent.template get_field<"id">().as_primitive().template as<ucsl::objectids::ObjectIdV0>());
 			auto objects = (*root.template get_field<"objects">().as_pointer()).as_carray();
 
 			unsigned short objIndex{};
@@ -47,8 +72,12 @@ namespace ucsl::resources::sobj::v1::reflections {
 	};
 
 	template<typename AllocatorSystem>
-	using ObjectData = structure<impl::ObjectData<AllocatorSystem>, "ObjectData", void,
-		field<ucsl::objectids::ObjectIdV1, "id">,
+	struct ObjectData : structure<impl::ObjectData<AllocatorSystem>, "ObjectData", void,
+		field<ucsl::objectids::ObjectIdV0, "id">,
+		field<bitfield<unsigned char,
+			component<ReplicationAlignment, "alignment", 0, 4>,
+			component<ReplicationLayout, "layout", 4, 4>
+		>, "replicationFlags">,
 		field<unsigned int, "objectClassId">,
 		field<unsigned int, "bvhNode">,
 		field<float, "replicationInterval">,
@@ -56,7 +85,7 @@ namespace ucsl::resources::sobj::v1::reflections {
 		field<float, "m_range">,
 		field<containers::arrays::TArray<ObjectTransformData, AllocatorSystem>, "instances">,
 		field<aligned<1, spawner_data_rflclass<custom_resolver<std::string, get_object_type>>>, "spawnerData">
-	>;
+	> {};
 
 	struct ObjectTypeData : structure<impl::ObjectTypeData, "ObjectTypeData", void,
 		field<const char*, "name">,
@@ -65,7 +94,7 @@ namespace ucsl::resources::sobj::v1::reflections {
 	> {};
 
 	template<typename AllocatorSystem>
-	using SetObjectData = structure<impl::SetObjectData<AllocatorSystem>, "SetObjectData", void,
+	struct SetObjectData : structure<impl::SetObjectData<AllocatorSystem>, "SetObjectData", void,
 		field<constant<unsigned int, 0x534F424A>, "magic">,
 		field<constant<unsigned int, 1>, "version">,
 		field<unsigned int, "objectTypeCount">,
@@ -75,7 +104,7 @@ namespace ucsl::resources::sobj::v1::reflections {
 		field<unsigned int, "objectCount">,
 		field<unsigned int, "bvhNodeCount">,
 		field<unsigned int, "objectInstanceCount">
-	>;
+	> {};
 }
 
 namespace simplerfl {
